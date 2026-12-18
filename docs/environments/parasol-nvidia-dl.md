@@ -1,8 +1,10 @@
 # The `parasol-nvidia-dl` Image
 
 `parasol-nvidia-dl` is a GPU image for deep learning, built on NVIDIA's CUDA
-Deep Learning container with PyTorch and JupyterLab added. IT Services (ITS)
-maintains it for PARASOL (formerly DSMLP) and Datahub in addition to the
+Deep Learning container supplemented with PyTorch, JupyterLab and many other packages.
+The container's emphasis is on full functionality for a broad set of CUDA libraries, compilers and tools.
+
+IT Services (ITS) maintains it for PARASOL (formerly DSMLP) and Datahub in addition to the
 standard images. Find out what it contains, how it differs from
 `scipy-ml-notebook`, and how to launch and pin it.
 
@@ -15,9 +17,7 @@ standard images. Find out what it contains, how it differs from
 
 ## What the Image Contains
 
-The image starts from NVIDIA's CUDA Deep Learning image and keeps its CUDA
-layer as NVIDIA released it. The image adds everything else on top of that
-layer.
+The image starts from NVIDIA's [CUDA Deep Learning](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda-dl-base) base image with the full set of CUDA libraries, compilers and tools.  Atop that are added PyTorch and many other packages, with a goal of rough parity to `scipy-ml-notebook`.
 
 | Part | Contents |
 |---|---|
