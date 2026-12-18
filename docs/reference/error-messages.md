@@ -2,19 +2,18 @@
 
 Look up an error message or symptom by where you saw it, from signing in to the
 output of your own code, and find its cause and fix. An idle-culled session, a
-`DeadlineExceeded` status, and a refused `sudo` are expected platform behavior,
-not faults.
+`DeadlineExceeded` status, and a refused `sudo` are expected platform behavior.
 
 ## Signing In & Starting a Session
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The campus sign-on page returns repeatedly | A campus credential or Duo problem. Datahub uses standard UCSD single sign-on | The [ITS Service Desk](https://support.ucsd.edu/) handles it |
+| The campus sign-on page returns repeatedly | A campus credential or Duo problem. Datahub uses standard UCSD single sign-on | The [IT Services (ITS) Service Desk](https://support.ucsd.edu/) handles it |
 | **Spawn failed** within moments of the start | A full disk quota. A full quota prevents a session from starting and produces no message stating the cause | Check **Services → disk-quota-service**, then clear space. See [Recovering from a Full Quota](../workspaces-and-storage/your-files-and-quotas.md#recovering-from-a-full-quota) |
-| **Spawn failed** within moments of the start, and the quota is fine | A package in the account's own `.local/lib`, often from a `pip install`, loads ahead of the image's version and breaks the environment | From a terminal, run `mv .local/lib .local/lib.old`. See [Customizing an Environment](../environments/customizing-your-environment.md) |
+| **Spawn failed** within moments of the start, and the quota is fine | A package in your own `.local/lib`, often from a `pip install`, loads ahead of the image's version and breaks the environment | From a terminal, run `mv .local/lib .local/lib.old`. See [Customizing an Environment](../environments/customizing-your-environment.md) |
 | **Spawn failed** after a long wait | A busy cluster, or a slow download of the environment's image | Start the session again later. See ["Spawn Failed"](../access/sign-in-and-session-problems.md#spawn-failed) |
-| **Spawn failed**, and none of these applies | A stale profile | Run **manual-resetter** from the services dropdown. It stops the account's servers, signs the account out, and resets the profile. Files are preserved. See ["Spawn Failed"](../access/sign-in-and-session-problems.md#spawn-failed) |
-| The course is not in the list | A provisioning matter, not an access fault. Rosters load one business day before the term, and a TSS change appears by 10am the following day | Ask the instructor or TA to confirm the roster. See [Students Enrolled in a Course](../access/when-access-starts-and-ends.md#students-enrolled-in-a-course) |
+| **Spawn failed**, and none of these applies | A stale profile | Run **manual-resetter** from the services dropdown. It stops your servers, signs you out, and resets your profile. Files are preserved. See ["Spawn Failed"](../access/sign-in-and-session-problems.md#spawn-failed) |
+| The course is not in the list | Usually the roster has not reached Datahub yet. Rosters load one business day before the term, and a change in the Triton Student System (TSS, formerly TritonLink) appears by 10am the following day | Ask the instructor or TA to confirm the roster. See [Students Enrolled in a Course](../access/when-access-starts-and-ends.md#students-enrolled-in-a-course) |
 | A **504** shortly after a crash | The pod stopped, from an infinite loop or from running out of memory, and the hub has not yet detected it | Run `kubectl delete pod <pod-id>` from the login node, then run **manual-resetter** |
 | A course `git-pull` link fails and appears broken | The link was clicked before the student signed in. The link needs a session to redirect into | Sign in, start the environment, then click the link again |
 | "database is locked" in a notebook | A stale notebook signature database | From a terminal, run `rm ~/.local/share/jupyter/nbsignatures.db`, then stop and restart the server |
@@ -31,6 +30,7 @@ not faults.
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| **`error: current-context must exist in order to minify`**, then a refused connection to `localhost:8080` and **`Error launching pod`** | The Kubernetes configuration file that `$KUBECONFIG` names is corrupted. It is created once, when the account is provisioned, so signing in again does not replace it | Write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu) and ask for your `$KUBECONFIG` credentials to be reset. Include the full error. See [Contents of a Support Ticket](getting-help.md#contents-of-a-support-ticket) |
 | A GPU pod sits at `Pending` with a `FailedScheduling` event beginning **`0/N nodes are available`** | Normal while the reservation system decides on the pod. The reason is in the event from `gpu-reservation-controller` beside it | Read the events in `kubectl describe pod`; see [Reservation Events](reservation-events.md). With no such event and no `gpu-class` label, the label is missing; see [Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label) |
 | **"GPU quota exceeded. Wanted 1 but with 1 already in use, the quota of 1 would be exceeded"** | Another pod on the same account already holds the GPU | The earlier pod is usually terminating and clears within a minute or two. If it does not clear, run `kubectl get pods`, then `kubectl delete pod <pod-id>` |
 | The launcher rejects one of the program's own options | A missing `--`. The launcher reads everything before `--` as a launcher flag | Place `--` between the launcher flags and the program: `launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -B -- python train.py --epochs 50` |
@@ -38,7 +38,7 @@ not faults.
 | An `-n` node selection lands somewhere else | `-n` takes a bare node number | Pass the number alone: `-n 30`, not `-n n30`. The leading `n` on the status page is not part of the value. Use `-n` only for a session launched without a booking; see [Node Selection](../running-jobs/launch-sh-reference.md#node-selection) |
 | A GPU launch with `-v` waits in `Pending` with no reservation event | `-v` was passed without `-l gpu-class=`. `-v` narrows a GPU class to one model and does not replace the class label | Delete the pod and launch again with both, for example `-l gpu-class=large -v l40s`. Use `-v` only for a session launched without a booking; see [Node Selection](../running-jobs/launch-sh-reference.md#node-selection) |
 | A container starts with far less CPU and memory than expected | `launch.sh` was called directly rather than through a wrapper. Bare `launch.sh` has lower CPU and memory defaults than the wrappers | Use `launch-scipy-ml.sh` or `launch-datascience.sh`, or pass `-c` and `-m`. See [Default Resources](../running-jobs/launch-sh-reference.md#default-resources) |
-| **`sudo: The "no new privileges" flag is set, which prevents sudo from running as root.`** | Containers run unprivileged, under the member's own UID, with no root. `sudo apt-get` fails by design | Install a system package in a custom image, where root is available at build time. See [Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages) |
+| **`sudo: The "no new privileges" flag is set, which prevents sudo from running as root.`** | Containers run unprivileged, under your own UID, with no root. `sudo apt-get` fails by design | Install a system package in a custom image, where root is available at build time. See [Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages) |
 | A job keeps running after the pod is exited | Exiting a pod does not stop the processes inside it. `-b` backgrounds the pod, and `&` backgrounds a process | Run `kubectl get pods`, then `kubectl delete pod <pod-id>`. See [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes) |
 
 ## Statuses `kubectl get pods` Reports
@@ -46,17 +46,19 @@ not faults.
 | Status | What it means | What to do |
 |---|---|---|
 | **`OOMKilled`** | The container reached its memory limit | Size the job for its guaranteed memory request rather than its limit. See [Resource Requests and Limits](../running-jobs/launch-sh-reference.md#resource-requests-and-limits) and [Memory Limits and `OOMKilled`](../running-jobs/watching-your-job.md#memory-limits-and-oomkilled) |
-| **`DeadlineExceeded`** | The runtime limit was reached. The status does not indicate an error in the code | The runtime limit is 6 hours by default, or 12 hours if set at launch. See [The Runtime Limit](../running-jobs/job-modes-and-limits.md#the-runtime-limit) |
+| **`DeadlineExceeded`** | The runtime limit was reached. The status does not mean an error in the code | The runtime limit is 6 hours by default, or 12 hours if set at launch. See [The Runtime Limit](../running-jobs/job-modes-and-limits.md#the-runtime-limit) |
 | **`Pending`**, at length | The pod cannot currently be scheduled. A GPU pod may be waiting for its booking to open or for an on-demand lease | Run `kubectl describe pod <pod-id>` and read the events at the bottom of the output. See [Reservation Events](reservation-events.md) |
 | **`Error`** | The status does not identify a cause | Report the pod ID, the node named in the launch output, and the approximate time of the failure. See [Getting Help](getting-help.md) |
-| The session ended with no status and no error | Almost certainly an idle cull, not a crash. Saved work is preserved | See [What Counts as Idle](../gpu-access/what-ends-a-session.md#what-counts-as-idle) |
+| The session ended with no status and no error | Almost certainly an idle stop, not a crash. Saved work is preserved | See [What Counts as Idle](../gpu-access/what-ends-a-session.md#what-counts-as-idle) for GPU sessions and [Browser Inactivity and Disconnection](../gpu-access/what-ends-a-session.md#browser-inactivity-and-disconnection) for Jupyter sessions |
 
 ## Reservation Events on a Pod
 
 The reservation system writes its own events on GPU pods, such as
 `OnDemandLeaseDenied`, `WaitingForReservation`, `UnknownGpuClass`, and
-`Preempted`. Each is a full sentence that says what to do.
-[Reservation Events](reservation-events.md) lists all 19.
+`Preempted`. Each is a full sentence that says what to do. A message that says to
+contact support names `datahub@ucsd.edu`, the former support address, which
+forwards to [parasol@ucsd.edu](mailto:parasol@ucsd.edu). See
+[Reservation Events](reservation-events.md) for all 19.
 
 ## Booking Refusals in the Reservation App
 
@@ -96,7 +98,7 @@ timeline while **Next** stays unavailable.
 | `Past this group's booking window, which reaches …` | The selection ends beyond the booking horizon |
 | `No bookable hours on this day.` | The day is outside the workspace's active dates or booking horizon, or has passed |
 | `Start time has passed — choose a later hour.` | The selection starts too soon |
-| `You are not assigned to any group. Contact an administrator.` | The account belongs to no workspace. Ask the instructor or TA to check the roster, or write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu) |
+| `You are not assigned to any group. Contact an administrator.` | You belong to no workspace. Ask the instructor or TA to check the roster, or write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu) |
 
 ### Extend, Adopt, and Cancel Refusals
 
@@ -136,7 +138,7 @@ the usual remedies in this order:
    ran TensorFlow earlier can leave too little GPU memory for PyTorch later in
    the same session.
 3. Move to the next GPU class up if the model does not fit, and request the
-   smallest class it fits in. [GPU Classes](../gpu-access/gpu-classes.md) lists
+   smallest class it fits in. See [GPU Classes](../gpu-access/gpu-classes.md) for
    the classes.
 
 A run that succeeds in some sessions and fails in others of the same class can
@@ -157,7 +159,8 @@ nvidia-smi
 python -c "import torch; print(torch.cuda.get_device_name(0));"
 ```
 
-See also: [Confirming the Allocation](../gpu-access/gpu-classes.md#confirming-the-allocation)
+See [Confirming the Allocation](../gpu-access/gpu-classes.md#confirming-the-allocation)
+for what the output shows.
 
 ### Full Storage Quota
 
@@ -165,23 +168,25 @@ A notebook save that fails with `[Errno 122] Disk quota exceeded`, or a "disk
 quota exceeded" email, means the storage quota is full. Files deleted in the
 Jupyter interface move to `.local/share/Trash`, where they continue to count
 against the quota until the automatic purge after 7 days. A deletion in the
-Jupyter interface therefore frees no space before that purge.
+Jupyter interface frees no space before that purge. See
 [Workspace and Personal Quotas](../workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas)
-describes storage quotas.
-
-See also: [Jupyter Trash](../workspaces-and-storage/your-files-and-quotas.md#jupyter-trash), [Recovering from a Full Quota](../workspaces-and-storage/your-files-and-quotas.md#recovering-from-a-full-quota)
+for storage quotas,
+[Jupyter Trash](../workspaces-and-storage/your-files-and-quotas.md#jupyter-trash)
+for the trash folder, and
+[Recovering from a Full Quota](../workspaces-and-storage/your-files-and-quotas.md#recovering-from-a-full-quota)
+for freeing space.
 
 ### Grading Validation and Metadata Errors
 
 "Failed to validate", "the source of the following cell has changed", or
 "corrupt metadata" when grading means that a read-only or autograded cell was
-copied, edited, or deleted.
-[Common Grading Failures & Recovery](../grading/grading-failures.md) describes
+copied, edited, or deleted. See
+[Common Grading Failures & Recovery](../grading/grading-failures.md) for
 recovery.
 
 ## Resource Tiers
 
 Confusing the per-pod, per-namespace, and on-request resource tiers is the usual
-reason a job does not schedule.
-[Resource Tiers](../running-jobs/launch-sh-reference.md#resource-tiers) lists
-the tiers and their figures.
+reason a job does not schedule. See
+[Resource Tiers](../running-jobs/launch-sh-reference.md#resource-tiers) for the
+tiers and their figures.

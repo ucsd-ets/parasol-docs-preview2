@@ -1,36 +1,36 @@
 # `launch.sh` Reference
 
 Look up a `launch.sh` option, the resources a container gets by default, or how
-it applies the CPU, memory, and GPU values you pass.
-[Job Modes](job-modes-and-limits.md#job-modes) covers work that continues after
-a terminal session ends.
-[The Runtime Limit](job-modes-and-limits.md#the-runtime-limit) covers how long
-a container may run.
+it applies the CPU, memory, and GPU values you pass. See
+[Job Modes](job-modes-and-limits.md#job-modes) for work that continues after a
+terminal session ends and
+[The Runtime Limit](job-modes-and-limits.md#the-runtime-limit) for how long a
+container may run.
 
 ## Location and Invocation
 
-`launch.sh` is on the path once a connection to the login node is established.
-Its absolute path is `/opt/launch-sh/bin/launch.sh`. Containers run unprivileged
-under the member's own UID, and no flag grants root or sudo
-([Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages)).
+`launch.sh` is on the path on the login node. Its absolute path is
+`/opt/launch-sh/bin/launch.sh`. Containers run unprivileged under your own UID,
+and no flag grants root or sudo. See
+[Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages).
 
 ### Wrapper Scripts
 
 Most work goes through a wrapper. `launch-scipy-ml.sh` starts the GPU-capable
-image and `launch-datascience.sh` starts the CPU image.
-[Standard Images, Tags, and Pinning](../environments/standard-images.md)
-describes the images. Each
-wrapper sets environment variables and then hands off to `launch.sh`, so every
-`launch.sh` flag behaves identically through a wrapper.
+image and `launch-datascience.sh` starts the CPU image. Each wrapper sets
+environment variables and then hands off to `launch.sh`, so every `launch.sh`
+flag behaves identically through a wrapper. See
+[Standard Images, Tags, and Pinning](../environments/standard-images.md) for the
+images.
 
 Every flag also has an environment-variable equivalent, which is the mechanism
-the wrappers use.
+the wrappers use. See
 [Configuring Without Flags](job-modes-and-limits.md#configuring-without-flags)
-covers the equivalents.
+for the equivalents.
 
 ### Non-Interactive Submission
 
-A job submitted in one line from a personal machine names the launcher by its
+To submit a job in one line from your own machine, name the launcher by its
 absolute path, because `ssh` runs a non-login shell in which the launcher is not
 necessarily on the path.
 
@@ -72,19 +72,19 @@ that does not schedule.
 |---|---|---|
 | A single pod | 8 CPU / 32 GB / 1 GPU | The most any one container receives |
 | A namespace, in total | 8 CPU / 64 GB / 1 GPU | Across everything running at once |
-| Available on request | up to 32 CPU / 128 GB | On request, with the purpose stated |
+| Higher, on request | up to 32 CPU / 128 GB | Ask by ticket and say what the work is |
 
 `-m 64` is not a valid request for a single container, although 64 GB is the
 namespace total. The namespace allowance may be spent across several
-containers, not in one.
+containers, not in one. See
 [Administrative Requests](../reference/getting-help.md#administrative-requests)
-covers requests for the third tier.
+for how to ask for the higher tier.
 
 The GPU default is a limit per account: 1 GPU at a time, across every pod the
 account runs. It applies on top of the reservation system's limits, so a booking
 for several GPUs, or several overlapping bookings, does not raise it. For
-multi-GPU work, the member, or a TA for a course, asks ITS to raise the
-account's limit, by ticket to [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
+multi-GPU work, ask IT Services (ITS) to raise your account's limit, by ticket to
+[parasol@ucsd.edu](mailto:parasol@ucsd.edu). In a course, a TA can ask.
 
 An older article or course README that describes 8 CPU / 64 GB / 1 GPU or
 8 CPU / 16 GB / 1 GPU as the platform maximum is describing a default. The
@@ -117,21 +117,21 @@ request and limit are the same number.
 | `-v <model>` | GPU model, within the class `-l gpu-class=` names. Use it only for a session launched without a booking | `-v l40s` |
 
 > [!WARNING]
-> Launching a GPU session draws on the workspace's Service Unit budget whether
-> or not the session was booked ahead, and there is no free exploratory launch.
+> Launching a GPU session draws on the workspace's Service Unit budget, booked
+> ahead or not, and there is no free exploratory launch.
 > See [On-Demand Lease Charges](../gpu-access/service-units-and-budgets.md#on-demand-lease-charges).
 
 ### GPU Class
 
 `-l gpu-class=<class>` requests a GPU size band, and every GPU request needs it.
-[GPU Classes](../gpu-access/gpu-classes.md) lists the classes. `-v` narrows a
+See [GPU Classes](../gpu-access/gpu-classes.md) for the classes. `-v` narrows a
 class to one GPU model and does not replace the label; see
 [Node Selection](#node-selection).
 
 Every GPU class is managed by the reservation system, which admits only pods
 that carry the `gpu-class` label. A GPU request that omits the label waits in
-`Pending` with no event from the reservation system
-([Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label)).
+`Pending` with no event from the reservation system. See
+[Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label).
 The reverse, the label with no `-g`, also waits in `Pending`, with a
 [`NoGpuRequest`](../reference/reservation-events.md#nogpurequest) event.
 
@@ -157,19 +157,19 @@ and never claims a course booking. See
 
 | Flag | Effect |
 |---|---|
-| `-G list` | List the teams the account belongs to, with their team IDs. Launches nothing |
+| `-G list` | List the teams you belong to, with their team IDs. Launches nothing |
 | `-G <teamid>` | Launch with that team as the primary group, so its data is visible |
 | `-T` | Mount `/teams` |
 
 ```bash
-launch-scipy-ml.sh -W DSC180A_FA25_A00 -G list       # find the team ID
-launch-scipy-ml.sh -W DSC180A_FA25_A00 -G <teamid>   # then launch with it
+launch-scipy-ml.sh -W DSC40_FA26_001 -G list       # find the team ID
+launch-scipy-ml.sh -W DSC40_FA26_001 -G <teamid>   # then launch with it
 ```
 
 `-G list` is the only way to discover a team ID. Team directory names often
-contain brackets, which must be quoted in a `cd` command.
-
-See also: [Belonging to Several Workspaces](../workspaces-and-storage/what-a-workspace-is.md#belonging-to-several-workspaces)
+contain brackets, which must be quoted in a `cd` command. See
+[Belonging to Several Workspaces](../workspaces-and-storage/what-a-workspace-is.md#belonging-to-several-workspaces)
+for choosing a workspace at each launch.
 
 ## Image, Workspace, and Placement Flags
 
@@ -178,21 +178,20 @@ See also: [Belonging to Several Workspaces](../workspaces-and-storage/what-a-wor
 | `-i <image>` | Alternate container image | `-i ghcr.io/ucsd-ets/scipy-ml-notebook:2024.4-stable` |
 | `-P <policy>` | Image pull policy: `Always`, `IfNotPresent`, or `Never` | `-P Always` |
 | `-E` | Add image pull secrets, for a private image. Use with `-i` | |
-| `-W <workspace>` | Launch into a workspace, which becomes `$HOME`, and charge GPU time to it | `-W DSC10_FA26_A00` |
+| `-W <workspace>` | Launch into a workspace, which becomes `$HOME`, and charge GPU time to it | `-W DSC40_FA26_001` |
 | `-M <mntspec>` | Subpath-mount an existing filesystem elsewhere in the pod | |
 | `-F <mntspec>` | NFS-mount additional filesystems, as `/mnt:server_fqdn:/path` | |
 | `-x` | Patch a writeable directory onto the conda package cache | |
 | `-n <node>` | Run on a specific node, by number or hostname. Use it only for a session launched without a booking | `-n 30` |
-| `-N <name>` | Give the pod a chosen name | `-N vscode-dsmlp` |
+| `-N <name>` | Give the pod a chosen name | `-N vscode-parasol` |
 | `-t <toleration>` | Apply a `NoSchedule` toleration. Repeatable | |
-| `-A <key=value>` | Apply a pod annotation. Repeatable | |
+| `-A <key=value>` | Apply a pod annotation. Repeatable. `galends/minimum-runtime-seconds` declares a runtime; see [Declaring a Runtime](../gpu-access/reservations.md#declaring-a-runtime) | `-A galends/minimum-runtime-seconds=7200` |
 
 ### Image Pull Policy
 
-For an image under development, pass `-i <image> -P Always`. See
+For an image under development, pass `-i <image> -P Always`. Without
+`-P Always`, a node already holding that tag keeps using its copy. See
 [Building & Publishing a Custom Image](../environments/building-a-custom-image.md).
-Without `-P Always`, a node already holding that
-tag keeps using its copy.
 
 `-P` passes its value to Kubernetes, which accepts only `Always`,
 `IfNotPresent`, and `Never`, with that capitalization. A lowercase value such as
@@ -200,8 +199,8 @@ tag keeps using its copy.
 
 ### Mounts and Package Cache
 
-`-x` is used only at the request of ITS. Describe the data to ITS before using
-`-M` or `-F`.
+Use `-x` only at the request of ITS. Describe the data to ITS before using `-M`
+or `-F`.
 
 ### Node Selection
 
@@ -232,7 +231,7 @@ system; see
 > Use `-n` or `-v` only for a session launched without a booking. A booking is
 > charged when it is made, and a session limited to a node or a GPU model
 > claims its booking while it waits for that node or model. A busy node or
-> model can therefore use up the whole window before the session starts. See
+> model can use up the whole window before the session starts. See
 > [The Claim Window](../gpu-access/reservations.md#the-claim-window).
 
 Without a booking, a session limited with `-n` or `-v` is given no on-demand
@@ -270,10 +269,10 @@ pod left running unattended.
 | `-h` | Flag summary |
 | `--` | End of launcher options |
 
-[Job Modes](job-modes-and-limits.md#job-modes) describes when to use
-each of `-b`, `-B`, and `-f`. `-d` prints the specification the cluster would
-have received and consumes nothing. Its output shows what a set of flags
-actually requests.
+`-d` prints the specification the cluster would have received and consumes
+nothing. Its output shows what a set of flags actually requests. See
+[Job Modes](job-modes-and-limits.md#job-modes) for when to use each of `-b`,
+`-B`, and `-f`.
 
 ### Option Separator
 

@@ -1,8 +1,9 @@
 # Coming from HPC
 
 If you have worked on a high-performance computing (HPC) cluster that runs
-Slurm, find the PARASOL (formerly DSMLP) equivalent of what you know, where PARASOL behaves
-differently, and whether your existing submission scripts run unchanged.
+Slurm, find the PARASOL (formerly DSMLP) equivalent of what you know, where
+PARASOL behaves differently, and whether your existing submission scripts run
+unchanged.
 
 ## HPC Terms and Their Equivalents
 
@@ -24,7 +25,7 @@ differently, and whether your existing submission scripts run unchanged.
 | Job arrays | `--array` | `--array` submits multiple jobs. A concurrency limit such as `%4` is parsed and ignored. |
 | Reservation | [Reservations](../gpu-access/reservations.md) | A reservation guarantees access, not a running job. The session is still launched as usual. |
 | Fairshare | Service Units and borrowing seniority | The mechanism differs. Service Units and borrowing seniority divide a contested cluster between workspaces and between members of a workspace. See [Service Units & Budgets](../gpu-access/service-units-and-budgets.md) and [Borrowing Beyond Quota](../gpu-access/quotas-and-availability.md#borrowing-beyond-quota). |
-| Login node | [The Login Node](../access/the-login-node.md) | The same rule applies. The login node is a jumpbox for launching jobs and moving files, and running computation on it is prohibited. |
+| Login node | [The Login Node](../access/the-login-node.md) | The same rule applies. The login node is for launching jobs and moving files, and running computation on it is prohibited. |
 | Scratch | The container's `/tmp` | No shared scratch filesystem. `/tmp` is local to the node, fast, and erased when the pod ends. |
 
 ## Differences from Slurm Behavior
@@ -37,15 +38,15 @@ Three Slurm conventions behave differently on PARASOL.
 pod label, so `--partition medium` requests the `medium` GPU class rather than
 a queue named "medium". A partition name that is not a GPU class requests
 nothing that exists. The option is accepted either way, and the failure appears
-later as a pod that does not schedule.
-[GPU Classes](../gpu-access/gpu-classes.md) describes the classes.
+later as a pod that does not schedule. See
+[GPU Classes](../gpu-access/gpu-classes.md) for the classes.
 
 ### Memory and CPU Limits
 
 The value passed to `-m` or `-c`, or to `--mem` or `--cpus-per-task` through
-the wrappers, is the limit, not the amount the scheduler guarantees.
+the wrappers, is the limit, not the amount the scheduler guarantees. See
 [Resource Requests and Limits](../running-jobs/launch-sh-reference.md#resource-requests-and-limits)
-describes the guaranteed request and how to size a job for it.
+for the guaranteed request and how to size a job for it.
 
 ### Pending Pods
 
@@ -55,9 +56,9 @@ for the reservation system, which serves waiting on-demand requests in the order
 the pods were created. See
 [Waiting for an On-Demand Lease](../gpu-access/quotas-and-availability.md#waiting-for-an-on-demand-lease).
 Until it is admitted, a GPU pod shows a `FailedScheduling` event, and the
-reservation event beside it gives the reason; see
-[Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label).
-[Error Messages](error-messages.md) also lists the messages.
+reservation event beside it gives the reason. See
+[Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label)
+for a missing label and [Error Messages](error-messages.md) for the messages.
 
 ## Runtime Limit, Idle Culling, and Reservation Window
 
@@ -70,8 +71,8 @@ end of a reservation window.
 | Idle culling | How long the GPU has been doing nothing | [What Counts as Idle](../gpu-access/what-ends-a-session.md#what-counts-as-idle) |
 | Reservation window | The capacity booked, and until when | [End of a Reservation Window](../gpu-access/what-ends-a-session.md#end-of-a-reservation-window) |
 
-Idle culling has no HPC equivalent. A GPU session that stops using its GPU is
-reclaimed regardless of its runtime limit.
+Idle culling has no HPC equivalent. It stops a GPU session that is no longer
+using its GPU, regardless of the session's runtime limit.
 
 ## Slurm Compatibility Wrappers
 
@@ -111,9 +112,9 @@ The wrappers accept two options that Slurm does not have.
 ### Requested Runtime
 
 `--time` is subject to the platform's runtime limits. A batch script that asks
-for 72 hours does not receive 72 hours.
+for 72 hours does not receive 72 hours. See
 [The Runtime Limit](../running-jobs/job-modes-and-limits.md#the-runtime-limit)
-describes the limits.
+for the limits.
 
 ## Limitations of the Slurm Wrappers
 
@@ -133,9 +134,9 @@ job's own output shows that.
 
 The wrappers translate into `launch.sh` and do not translate back. Diagnose a
 failed job with the Kubernetes commands `kubectl get pods`,
-`kubectl describe pod`, and `kubectl logs`, not with Slurm commands.
-[Direct Kubernetes Use and Session Events](../running-jobs/kubernetes.md)
-describes direct use of Kubernetes.
+`kubectl describe pod`, and `kubectl logs`, not with Slurm commands. See
+[Direct Kubernetes Use and Session Events](../running-jobs/kubernetes.md) for
+direct use of Kubernetes.
 
 ## Choosing Between the Slurm Wrappers and `launch.sh`
 
@@ -155,14 +156,14 @@ nodes belongs on another platform.
 Where any of these is a requirement, contact
 [Research IT](https://research-it.ucsd.edu/computing/index.html) first.
 Research IT can compare the work against the other platforms the campus runs
-and against national resources.
-
-See also: [Platform Selection](getting-help.md#platform-selection)
+and against national resources. See
+[Platform Selection](getting-help.md#platform-selection) for choosing a
+platform.
 
 ## Features Uncommon on HPC Clusters
 
 PARASOL provides a browser-based notebook environment that shares one filesystem
 with the login node, per-user containers that members build themselves, and
-Kubernetes underneath for direct use. Most HPC clusters do not provide these.
-[Direct Kubernetes Use and Session Events](../running-jobs/kubernetes.md)
-describes direct use of Kubernetes.
+Kubernetes underneath for direct use. Most HPC clusters do not provide these. See
+[Direct Kubernetes Use and Session Events](../running-jobs/kubernetes.md) for
+direct use of Kubernetes.

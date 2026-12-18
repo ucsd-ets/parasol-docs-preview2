@@ -35,7 +35,7 @@ its message stays the same, and written again at once when the message changes.
 Each repeat is a separate line. An `OnDemandLeaseDenied` for lack of capacity
 names the current time, so its message changes on every retry and it is written
 at every retry, usually every 2 to 5 minutes. An event that suggests contacting
-support names
+support names `datahub@ucsd.edu`, the former support address, which forwards to
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
 
 ## Events at a Glance
@@ -81,32 +81,33 @@ Nothing needs to change.
 Waiting for your GPU reservation #4127 (1 x medium, 2026-09-23 09:00:00 PDT to 2026-09-23 17:00:00 PDT) to open; this pod will be admitted shortly after it does.
 ```
 
-[Launching Before the Window Opens](../gpu-access/reservations.md#launching-before-the-window-opens)
-gives how far before a booking a pod waits for it, rather than starting on an
+See [Launching Before the Window Opens](../gpu-access/reservations.md#launching-before-the-window-opens)
+for how far before a booking a pod waits for it, rather than starting on an
 on-demand lease.
 
 ### `ReservationFull`
 
 Type `Warning`. The pod was waiting for its booking, but when the booking opened
-the owner's other pods held its GPUs. The message names those pods when they
-are in the same namespace. The pod is admitted if a GPU frees up. On PARASOL (formerly DSMLP), the
-reservation system re-checks a waiting pod within about 10 minutes, and a pod
-that still does not fit its booking is then given an on-demand lease, charged
-separately. Stop one of the named pods with `kubectl delete pod <pod-name>` to
-free a GPU for the booking.
+the owner's other pods held its GPUs. The message names those pods when they are
+in the same namespace. The pod is admitted if a GPU frees up. On PARASOL
+(formerly DSMLP), the reservation system re-checks a waiting pod within about 10
+minutes, and a pod that still does not fit its booking is then given an
+on-demand lease, charged separately. Stop one of the named pods with `kubectl
+delete pod <pod-name>` to free a GPU for the booking.
 
 An account can hold 1 GPU at a time by default, across all its pods, and a
-launch that would take it past that is refused. This event therefore arises
-only where ITS has raised the account's GPU limit. See
+launch that would take it past that is refused. This event arises only where
+IT Services (ITS) has raised the account's GPU limit. See
 [Resource Tiers](../running-jobs/launch-sh-reference.md#resource-tiers).
 
 ### `ReservationTooSmall`
 
 Type `Warning`. The pod requests more GPUs than its booking holds, so the
 booking can never admit it. Two bookings are never combined for one pod. On
-PARASOL this event is not expected: a pod that asks for more GPUs than its booking
-holds is given an on-demand lease, charged separately, instead of waiting. See
-[Claiming a Booking](../gpu-access/reservations.md#claiming-a-booking).
+PARASOL this event is not expected: a pod that asks for more GPUs than its
+booking holds is given an on-demand lease, charged separately, instead of
+waiting. See [Claiming a
+Booking](../gpu-access/reservations.md#claiming-a-booking).
 
 ### `OnDemandLeaseDenied`
 
@@ -141,7 +142,7 @@ In every case the pod stays `Pending`. Nothing fails the pod or deletes it.
 | `Only N GPU(s) available for this cohort at … (cohort ceiling: …)` | The workspaces that share capacity with this one hold all of it. See [Cohorts](../gpu-access/quotas-and-availability.md#cohorts) | Yes, unless the pod asks for more GPUs than the ceiling and the idle capacity together |
 | `This lease costs X SU but user '…' has only Y of Z SU remaining …` | The Service Unit (SU) budget cannot cover the lease | Yes, when the budget window renews, unless X is more than Z |
 | `This lease costs X SU but the group pool only has …` | The workspace's shared SU pool is spent | Yes, when the budget window renews, unless the lease costs more than the whole pool |
-| `User '…' is not a member of group '…'` | The user is not enrolled in the workspace the pod named | No. Launch with `-W` naming a workspace the user belongs to, or ask the instructor or TA to check the roster |
+| `User '…' is not a member of group '…'` | You are not enrolled in the workspace the pod named | No. Launch with `-W` naming a workspace you belong to, or ask the instructor or TA to check the roster |
 | `GPU class not accessible under this group` | The workspace was not granted this class | No. Use a class the workspace was granted |
 | `Exceeds limit of N GPU(s) per reservation` | The pod asks for more GPUs than the class allows in one reservation | No. Launch with fewer GPUs |
 | `This lease runs H hours but group '…' limits a single reservation to N hours.` | The lease would be longer than the workspace's length cap | No |
@@ -159,15 +160,16 @@ then checked again within 30 minutes, and can start without a new launch.
 > lease is granted, the pod starts and Service Units are charged, even if nobody
 > is waiting for it any more. Delete a pending GPU pod that is no longer wanted.
 
-See also: [Waiting for an On-Demand Lease](../gpu-access/quotas-and-availability.md#waiting-for-an-on-demand-lease)
+See [Waiting for an On-Demand Lease](../gpu-access/quotas-and-availability.md#waiting-for-an-on-demand-lease)
+for how the retries work.
 
 ### `OnDemandLeaseRejected`
 
 Type `Warning`. The reservation app does not recognize the user, the workspace,
 or the GPU class the lease request named. The user is the pod's namespace, and
 the workspace comes from the pod's `dsmlp/course` label, which `launch.sh` sets
-from `-W`, or is `ORG_ON_DEMAND` when the pod names no course. The message
-states both, and names any booking the user holds under a different workspace.
+from `-W`, or is `ORG_ON_DEMAND` when the pod names no workspace. The message
+states both, and names any booking you hold under a different workspace.
 Waiting does not fix this. Launch again with the correct `-W` workspace, or
 correct the label in a manifest. If the values look right, contact
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
@@ -203,12 +205,12 @@ This pod's gpu-class label is Medium, which is not a GPU class the reservation s
 ### `NoReservation`
 
 Type `Warning`. No booking matches the pod, and the pod does not qualify for an
-on-demand lease. The message lists why, and names any booking the user holds for
+on-demand lease. The message lists why, and names any booking you hold for
 another class or another workspace. Correct the pod and recreate it, or book a
-window for the class. See
-[Claiming a Booking](../gpu-access/reservations.md#claiming-a-booking). On
-PARASOL, where every pod with a class label qualifies for an on-demand lease, this
-event is not expected.
+window for the class. See [Claiming a
+Booking](../gpu-access/reservations.md#claiming-a-booking). On PARASOL, where
+every pod with a class label qualifies for an on-demand lease, this event is not
+expected.
 
 ### `NoGpuRequest`
 
@@ -227,10 +229,10 @@ This pod has the gpu-class label medium but requests no GPUs: no container sets 
 ### `AnnotationIgnored`
 
 Type `Warning`. An annotation on the pod was invalid or asked for something
-PARASOL does not offer, and ignoring it changed what happens. The common case is a
-request for best-effort admission, which is not enabled on PARASOL: the pod is
-admitted on an ordinary on-demand lease and charged for it. See
-[Best-Effort Reservations](../gpu-access/reservations.md#best-effort-reservations).
+PARASOL does not offer, and ignoring it changed what happens. The common case is
+a request for best-effort admission, which is not enabled on PARASOL: the pod is
+admitted on an ordinary on-demand lease and charged for it. See [Best-Effort
+Reservations](../gpu-access/reservations.md#best-effort-reservations).
 
 ### `NoMatchingNode`
 
@@ -295,7 +297,7 @@ guarantee. The message gives one of two causes:
 
 - An on-demand lease merged into the owner's booking when the booking opened,
   and the lease was released. This usually follows a launch made more than 30
-  minutes before a booked window. See
+  minutes before a booking opens. See
   [Launching Before the Window Opens](../gpu-access/reservations.md#launching-before-the-window-opens).
 - The pod's reservation was cancelled or replaced while its window was open,
   usually by an **Extend** in the reservation app, and the pod was carried onto
@@ -352,7 +354,7 @@ Where the message ends "its runtime guarantee could no longer be resolved", the
 pod's reservation had already ended or been cancelled. Warning annotations
 usually appear on the pod before a preemption. See
 [Preemption](../gpu-access/what-ends-a-session.md#preemption) and
-[The Termination Warning](../running-jobs/checkpointing.md#the-termination-warning).
+[The Termination Warning](../running-jobs/responding-to-the-termination-warning.md#the-termination-warning).
 
 ### `ReservationCancelled`
 
@@ -402,4 +404,4 @@ The reservation system writes no event in these cases. Only the scheduler's
 
 A termination warning is not an event. It is a set of annotations on the pod.
 See
-[The Termination Warning](../running-jobs/checkpointing.md#the-termination-warning).
+[The Termination Warning](../running-jobs/responding-to-the-termination-warning.md#the-termination-warning).

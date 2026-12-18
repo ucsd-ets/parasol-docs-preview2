@@ -1,6 +1,6 @@
 # Service Units & Budgets
 
-From Fall 2026, GPU time on PARASOL (formerly DSMLP) is metered in Service Units (SU), and each
+GPU time on PARASOL (formerly DSMLP) is metered in Service Units (SU), and each
 workspace member has a budget of them.
 
 | At a glance | |
@@ -16,64 +16,65 @@ A **Service Unit** (SU) is a usage credit for GPU time. Each GPU class carries
 an hourly SU rate, and every reservation is priced from that rate. The scheme
 follows the HPC allocation model: a budget of credits, drawn down as GPU time
 is used and renewed on a cycle.
-[Coming from HPC](../reference/coming-from-hpc.md) lists HPC terms and their
+See [Coming from HPC](../reference/coming-from-hpc.md) for HPC terms and their
 PARASOL equivalents.
 
 Service Units divide capacity and are not billed. Storage is not measured in
 Service Units.
-[Workspace and Personal Quotas](../workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas)
-covers storage charges.
+See [Workspace and Personal Quotas](../workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas)
+for storage charges.
 
 ## What Spends Service Units
 
-| Action | Effect on the member's budget |
+| Action | Effect on your budget |
 |---|---|
 | Booking a window | Spends Service Units when the booking is made, priced by the GPU class, the hours, and the number of GPUs |
 | Launching a GPU session without a booking | Creates an on-demand lease and spends Service Units. See [On-Demand Lease Charges](#on-demand-lease-charges) |
-| A window booked by an instructor, TA, or PI on the member's behalf | Charged to the member's budget, as if the member had booked it. See [Bookings by a Workspace Manager](reservations.md#bookings-by-a-workspace-manager) |
+| A booking an instructor, TA, or PI makes on the member's behalf | Charged to the member's budget, as if the member had booked it. See [Bookings by a Workspace Manager](reservations.md#bookings-by-a-workspace-manager) |
 | Cancelling at least 24 hours before the start | Nothing |
 | Cancelling later, or during the window | The time used, plus a share of the unused time. See [The Cancellation Penalty](#the-cancellation-penalty) |
-| Missing a booked window | Charged as a cancellation at the moment the booking is declared a no-show |
+| Missing a booking | Charged as a cancellation at the moment the booking is declared a no-show |
 | Running past the end of a reservation | Nothing. See [Overstay](what-ends-a-session.md#overstay) |
 | A session with no GPU | Nothing. CPU-only sessions are outside the reservation system |
 
 ## On-Demand Lease Charges
 
 Launching a GPU session without a booking creates an **on-demand lease**: a
-reservation made on the spot, which draws Service Units exactly as a booked
-window would. This applies whether the reservation app is ever opened.
+reservation made on the spot, which draws Service Units exactly as a booking
+would. This applies even if you never open the reservation app.
 
 > [!WARNING]
 > **No free exploratory launch**
 > There is no free exploratory launch. Launching an eligible GPU session is
 > what authorizes the spend, and nothing prompts for confirmation.
 
-A lease covers the session's declared runtime plus 10 minutes, and is charged
-when it is granted. A session that declares no runtime is given 1 hour, so it
-holds a lease of 1 hour 10 minutes. The declared runtime is separate from the
-6-hour runtime limit, which stops the pod. When the session ends, the lease is
-cancelled and the charge is recalculated:
+A lease covers the session's declared runtime, and is charged when it is
+granted. A session that declares no runtime is given 1 hour; a command-line
+launch can declare another runtime (see
+[Declaring a Runtime](reservations.md#declaring-a-runtime)). The declared runtime
+is separate from the 6-hour runtime limit, which stops the pod. When the session
+ends, the lease is cancelled and the charge is recalculated:
 
 - The time used is charged in full.
 - Unused time in the lease's first 2 hours is free.
 - Unused time after the first 2 hours is charged on the scale in
   [The Cancellation Penalty](#the-cancellation-penalty).
 
-A lease of 1 hour 10 minutes ends inside its first 2 hours, so it is charged for
-the time used and nothing more. For example, a default launch on one `medium`
-GPU at the full rate is charged about 1.17 SU when the lease is granted. If the
+A default lease ends inside its first 2 hours, so it is charged for the time
+used and nothing more. For example, a default launch on one `medium` GPU at the
+full rate is charged a little more than 1 SU when the lease is granted. If the
 session stops after 40 minutes, about 0.67 SU is kept.
 
 A session that runs past the end of its lease draws no further Service Units,
 and is no longer protected; see [Overstay](what-ends-a-session.md#overstay). A
-longer guarantee comes from [Extend](reservations.md#extend), which is a booking
-and is charged like one.
+longer guarantee comes from a longer declared runtime at launch, or from
+[Extend](reservations.md#extend), which is a booking and is charged like one.
 
 - An unused session is charged at the same rate as a used one. The charge is
   for holding the GPU, not for the work done on it.
 - A session that stops using its GPU continues to draw Service Units until
-  idle culling reclaims the GPU. Idle culling waits longer on a quiet cluster
-  than on a busy one. [The Timings](what-ends-a-session.md#the-timings) lists
+  idle culling stops the session. Idle culling waits longer on a quiet cluster
+  than on a busy one. See [The Timings](what-ends-a-session.md#the-timings) for
   the thresholds.
 - A script that starts a new GPU session on each iteration, or a job restarted
   repeatedly during debugging, is charged on every launch. Nothing stops the
@@ -92,8 +93,8 @@ and is charged like one.
 Stop sessions that are not in use. From the browser, use
 **File → Hub Control Panel → Stop My Server**. From a terminal, run
 `kubectl delete pod <pod-id>`.
-[Stopping a Session](../access/datahub-in-the-browser.md#stopping-a-session)
-describes the browser procedure.
+See [Stopping a Session](../access/datahub-in-the-browser.md#stopping-a-session)
+for the browser procedure.
 
 > [!WARNING]
 > Logging out does not stop a session, and closing VS Code does not release a
@@ -101,28 +102,28 @@ describes the browser procedure.
 
 Request the smallest GPU class the work fits in. A larger class is not faster
 for a model that fits in a smaller one, and it costs more per hour; see
-[What an Hour Costs](#what-an-hour-costs).
-[Choosing a Class](gpu-classes.md#choosing-a-class) covers class selection.
+[What an Hour Costs](#what-an-hour-costs) and
+[Choosing a Class](gpu-classes.md#choosing-a-class).
 
 Check the remaining balance before a long run, not after it; see
 [Remaining Balance](#remaining-balance).
 
-A booked window costs no more than an on-demand lease for the same hours.
-[Reservations](reservations.md) describes booking. Off-peak hours are
-discounted. See [Peak & Off-Peak Hours](#peak--off-peak-hours).
+A booking costs no more than an on-demand lease for the same hours. Off-peak
+hours are discounted. See [Reservations](reservations.md) for booking and
+[Peak & Off-Peak Hours](#peak--off-peak-hours).
 
 ## The Size of a Budget
 
 Every workspace gives each member 10 SU per week by default, in course and
 research workspaces alike, and in `ORG_ON_DEMAND`, the default workspace. The
-instructor or researcher can ask for a different figure.
-[Changing a Budget](#changing-a-budget) lists the routes for changing a budget.
+instructor or researcher can ask for a different figure. See
+[Changing a Budget](#changing-a-budget) for the routes.
 
 At the rates in [What an Hour Costs](#what-an-hour-costs), 10 SU buys 10
 GPU-hours of `medium` at the full rate, or 20 off-peak.
 
-A budget belongs to a workspace, not to a person. A person who is a student in
-one course, a TA in another, and a member of a lab holds a separate budget in
+A budget belongs to a workspace, not to a person. If you are a student in one
+course, a TA in another, and a member of a lab, you hold a separate budget in
 each, on that workspace's cycle. A reservation draws on the budget of the
 workspace it is made under: the workspace chosen in the booking wizard, or, for
 an on-demand lease, the workspace the pod's `dsmlp/course` label names.
@@ -167,13 +168,15 @@ Pacific time, on every day of the week, weekends included. The peak hours run
 from 4 PM to 1 AM. The discounted hours are marked on the **Rates** page, which
 shows them for each day of the week, and by an amber strip on the booking
 wizard's timeline. An off-peak window is also more likely to be available. On a
-busy deadline evening there is a walk-up queue; at midday there usually is not.
+busy deadline evening, sessions launched without a booking wait in a queue; at
+midday there usually is no queue. See
+[Queue Position and Wait Time](quotas-and-availability.md#queue-position-and-wait-time).
 
 Batch and background jobs, which run unattended, are the work most easily
 moved off-peak, for example by starting them overnight. An interactive
 debugging session is not easily moved.
-See [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes).
-[Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md) covers long
+See [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes) and
+[Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md) for long
 unattended runs.
 
 Availability that reads zero in the evening often reads differently in the
@@ -211,13 +214,13 @@ budget, not the current one's.
 
 - Unused budget does not carry over to the next window.
 - No warning is sent as a budget runs low.
-- A reservation is priced when it is booked. A window that renews during a job
+- A reservation is priced when you book it. A window that renews during a job
   does not change that price.
 
 Whether a course budget continues to renew after the instructional term is not
-yet published.
+yet published. See
 [One Additional Quarter](../access/when-access-starts-and-ends.md#one-additional-quarter)
-describes access after the term.
+for access after the term.
 
 ### Anchor Modes
 
@@ -260,20 +263,20 @@ means everything charged to that window: ended, open, and kept penalties.
 A workspace may hold a pool budget alongside its members' own budgets. A
 reservation draws on both. The pool also limits workspace managers, and can
 refuse a booking when the member's own budget still has room. Pool budgets are
-expected to be uncommon in course workspaces. The PI of a research group can
-state whether the group has one configured.
+expected to be uncommon in course workspaces. Ask your PI whether your lab has
+one.
 
 ## Changing a Budget
 
 Budgets are set administratively. A workspace manager (an instructor, TA, or
-PI) may not edit any budget, including that of the workspace they manage.
-[Managing a Group](../reference/managing-a-group.md) lists manager privileges.
+PI) cannot edit any budget, including that of the workspace they manage. See
+[Managing a Group](../reference/managing-a-group.md) for manager privileges.
 
 To change a budget, the manager requests it by ticket to
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu), stating the workspace, what the
-work is, and the date by which it matters.
+work is, and the date by which it matters. See
 [Administrative Requests](../reference/getting-help.md#administrative-requests)
-describes the request format.
+for the request format.
 
 A booking a manager makes on a member's behalf does not add to the member's
 budget. It is charged to the member.
@@ -289,8 +292,11 @@ cancellation keeps part of the booking's cost:
 3. An exemption of half the used and counted time together, at most 8 hours, is
    free.
 4. If the counted time is no more than the exemption, nothing more is charged.
-   Otherwise the charge is the cost of the counted time, multiplied by the
-   counted time less the exemption, divided by the counted time.
+   Otherwise the charge is:
+
+   ```text
+   charge = cost of counted time × (counted time − exemption) ÷ counted time
+   ```
 
 The counted time is priced at the rates of the hours it covers, off-peak
 discounts included. Examples on one `medium` GPU at the full rate, where 1 SU is
@@ -307,11 +313,13 @@ one hour:
 | A 12-hour booking, cancelled 2 hours in | 6: 2 used and 4 of penalty |
 | A 48-hour booking, cancelled 10 hours in | 26: 10 used and 16 of penalty |
 
-Two consequences follow. A booking cancelled before it starts keeps half the
-cost of its hours that fall within the next 24 hours; where more than 16 of its
-hours fall in that span, it keeps all but 8 hours' worth of them. Handing back
-the rest of a booking in progress is free only when the rest is no longer than
-the time already used, and no more than 8 hours.
+Two consequences follow:
+
+- A booking cancelled before it starts keeps half the cost of its hours that
+  fall within the next 24 hours; where more than 16 of its hours fall in that
+  span, it keeps all but 8 hours' worth of them.
+- Handing back the rest of a booking in progress is free only when the rest is
+  no longer than the time already used, and no more than 8 hours.
 
 A no-show is charged on the same scale, at the moment the booking is declared a
 no-show; see [The Claim Window](reservations.md#the-claim-window). An on-demand
@@ -349,14 +357,14 @@ assessed in Service Units. No money is billed.
 ### Cancelling in Advance
 
 A booking cancelled at least 24 hours before its start costs nothing, and the
-capacity returns to the pool. Release a window as soon as it is known that it
-will not be used.
+capacity returns to the pool. Release a booking as soon as you know you will not
+use it.
 
 ### Having a Charge Waived
 
-A workspace manager may waive a penalty: for a course, the instructor or TA; for
-a lab, the PI. Waiver requests go to the manager. A member cannot waive a
-penalty on their own cancellation.
+A waiver is available only in a for-credit course with a TA. There, a workspace
+manager, the instructor or TA, may waive a penalty. Waiver requests go to the
+manager. A member cannot waive a penalty on their own cancellation.
 
 A manager waives a penalty when cancelling a member's booking, with **Waive this
 penalty**, or afterwards, with the waive button on the cancelled reservation on
@@ -369,21 +377,19 @@ A waiver is a judgment about circumstances, such as an illness, a booking made
 on a member's behalf at the wrong hour, or a cluster problem during the window.
 It is not an automatic remedy for a forgotten booking.
 
-Researchers working outside a course have no manager to ask. Where a penalty
-was assessed in circumstances that warrant relief, write to
-[parasol@ucsd.edu](mailto:parasol@ucsd.edu) and describe what happened.
+A penalty in any other workspace stands.
 
 ## When a Budget Runs Out
 
-A spent budget blocks the member's bookings and on-demand leases until the
-window renews. A pending GPU session waits with an `OnDemandLeaseDenied` event
+A spent budget blocks your bookings and on-demand leases until the window
+renews. A pending GPU session waits with an `OnDemandLeaseDenied` event
 that quotes the budget and names the time it renews; see
 [Reservation Events](../reference/reservation-events.md#ondemandleasedenied).
 
 A budget on the default weekly window renews each Monday. In a course, the
 instructor or TA can request an increase by ticket. See
 [Changing a Budget](#changing-a-budget). A booking the instructor or TA makes on
-the member's behalf is charged to the member, so it does not help.
+your behalf is charged to you, so it does not help.
 
 In a research workspace, write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu),
 naming the work and the date by which it must be done. Where the deadline

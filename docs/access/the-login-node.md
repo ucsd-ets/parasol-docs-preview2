@@ -5,8 +5,8 @@ files. Running computation on it is prohibited.
 
 | At a glance | |
 |---|---|
-| Username | The AD username, without `@ucsd.edu` |
-| Duo | Challenged once every 8 hours |
+| Username | The Active Directory (AD) username, without `@ucsd.edu` |
+| Duo | A prompt once every 8 hours |
 | VPN | Not required for SSH to the login node |
 | CPU limit | At most 10% of one CPU core |
 
@@ -20,33 +20,31 @@ and attaching an editor all begin with an SSH connection to the login node:
 ssh <username>@dsmlp-login.ucsd.edu
 ```
 
-The username is the Active Directory (AD) username, which is the part of the
-address before `@ucsd.edu`. The full address is not accepted. The password is
-the AD password.
+The username is the AD username, which is the part of the address before
+`@ucsd.edu`. The full address is not accepted. The password is the AD password.
 
 ### Duo Authentication
 
-Duo follows the password and is challenged once every 8 hours. A second
-connection within that window does not prompt again.
+After the password, Duo prompts once every 8 hours. A second connection within
+that window does not prompt again.
 
-The challenge arrives as a Duo push. Where a push cannot be approved and a
-passcode is needed instead, write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu)
-for a workaround.
+The prompt arrives as a Duo push. If you cannot approve a push and need a
+passcode instead, write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu) for a
+workaround.
 
 ### VPN Requirement
 
 The VPN is not required for SSH to the login node. `ssh` to
 `dsmlp-login.ucsd.edu` works from anywhere, on or off campus. An SSH tunnel or
 the VPN is needed only to reach a port inside a container, such as a Jupyter
-server started by a launch script.
-
-See also: [Reaching a Notebook or a Service](#reaching-a-notebook-or-a-service)
+server started by a launch script. See
+[Reaching a Notebook or a Service](#reaching-a-notebook-or-a-service) for the
+tunnel forms.
 
 ## What the Login Node Is For
 
-`dsmlp-login.ucsd.edu` is a jumpbox. It is for launching containers on cluster
-nodes, moving files, and managing running work. Running work on it is
-prohibited.
+The login node is for launching containers on cluster nodes, moving files, and
+managing running work. Running work on it is prohibited.
 
 | Use | Tools |
 |---|---|
@@ -55,7 +53,8 @@ prohibited.
 | Managing running work | `kubectl get pods`, `kubectl delete pod`, and `kubesh` to enter a running container |
 | Small housekeeping | Listing directories, checking disk usage, editing a config file, reading a log |
 
-See also: [Prohibited Uses of the Login Node](#prohibited-uses-of-the-login-node)
+See [Prohibited Uses of the Login Node](#prohibited-uses-of-the-login-node) for
+what is not allowed there.
 
 ## Prohibited Uses of the Login Node
 
@@ -83,14 +82,15 @@ data processing, compiling, and debugging in a container. See
 ## The Login Node & the Cluster Nodes
 
 Each container is assigned CPU, RAM, and GPU of its own and is isolated from
-other users' processes. The login node is shared: the resources one session
+other users' processes. The login node is shared: the resources your session
 uses there are taken from every other user signed in.
 
 Every user passes through the login node. A loaded login node degrades
 launching for everyone signed in, not only for one job.
 
-Many CPU cores, tens of gigabytes of memory, and a GPU are available on the
-cluster nodes through a launch script.
+A launch script gives a container the CPU cores, memory, and GPU you request, up
+to the limits in
+[Resource Tiers](../running-jobs/launch-sh-reference.md#resource-tiers).
 
 ## Running Work in a Container
 
@@ -102,9 +102,11 @@ launch-scipy-ml.sh -W <WORKSPACE>     # GPU-capable image
 launch.sh -h                          # print the flag summary
 ```
 
-Short jobs also run in a container. Starting a container takes seconds.
-
-See also: [Working from the Command Line](../working-from-the-command-line.md)
+Short jobs also run in a container. A container often starts in a few seconds,
+but a new or rarely used image takes longer. See
+[Slow Image Download](sign-in-and-session-problems.md#slow-image-download). See
+[Working from the Command Line](../working-from-the-command-line.md) for more on
+launching from the command line.
 
 ### Launch Modes
 
@@ -118,15 +120,16 @@ launch-scipy-ml.sh -W <WORKSPACE> -b                 # background: keeps running
 launch-scipy-ml.sh -W <WORKSPACE> -B -- python train.py   # batch: runs to completion, then exits
 ```
 
-See also: [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes)
+See [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes) for the three
+modes in detail.
 
 ### Shared Filesystem
 
 The login node and the container share a filesystem. A file copied to the
 login node with `scp` is in the container, and a file a job writes is on the
-login node once the job is over. No copying step is needed between them.
-
-See also: [Where Files Live](../workspaces-and-storage/your-files-and-quotas.md#where-files-live)
+login node once the job is over. No copying step is needed between them. See
+[Where Files Live](../workspaces-and-storage/your-files-and-quotas.md#where-files-live)
+for where each directory appears.
 
 ## Connecting Without a Password
 
@@ -140,21 +143,21 @@ cat ~/.ssh/id_ed25519.pub | ssh <username>@dsmlp-login.ucsd.edu \
   "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 
-Naming the key type with `-t` fixes the file name, which the second command
-must match. The type a bare `ssh-keygen` picks has changed between OpenSSH
+`-t` sets the key type and so the file name; the second command must use the
+same name. The type a bare `ssh-keygen` picks has changed between OpenSSH
 releases.
 
 To verify the key, connect again. A connection that does not ask for the AD
-password is using the key. The key's own passphrase is still requested if one
-was set.
+password is using the key. SSH still asks for the key's passphrase, if the key
+has one.
 
 ### Key Pair for a Remote Editor
 
-A remote editor requires a key pair. VS Code connects through a ProxyCommand
-that cannot prompt for a password, and the editor's connection terminates
-inside the container rather than on the login node. `launch.sh -H` carries the
-key installed on the login node into the container at launch.
-[The Key Pair](remote-editor-setup.md#the-key-pair) covers the Windows commands,
+A remote editor needs a key pair. VS Code connects through a ProxyCommand
+that cannot prompt for a password, and the editor's connection ends inside the
+container rather than on the login node. `launch.sh -H` carries the key
+installed on the login node into the container at launch. See
+[The Key Pair](remote-editor-setup.md#the-key-pair) for the Windows commands,
 the local file permissions, the SSH agent, and the `IdentityFile` directive.
 
 ## Running a Launch Script over SSH
@@ -167,7 +170,8 @@ from a script on a local machine rather than by hand:
 ssh <username>@dsmlp-login.ucsd.edu /opt/launch-sh/bin/launch.sh <flags>
 ```
 
-See also: [`launch.sh` Reference](../running-jobs/launch-sh-reference.md)
+See [`launch.sh` Reference](../running-jobs/launch-sh-reference.md) for the
+flags.
 
 ## A Second Shell with `kubesh`
 
@@ -182,9 +186,8 @@ kubesh <pod-id>           # enter it
 
 This is the supported way to watch a job that is already running. A second
 launch starts a second container with its own resources rather than attaching
-to the first.
-
-See also: [Watching a Running Job](../running-jobs/watching-your-job.md)
+to the first. See [Watching a Running Job](../running-jobs/watching-your-job.md)
+for other ways to follow a job.
 
 ## Reaching a Notebook or a Service
 
@@ -240,23 +243,23 @@ close the tunnel. At the end of a session, quit Jupyter or `exit` the
 container, then press `Ctrl+C` in the tunnel's terminal.
 
 > [!WARNING]
-> A container that has only been disconnected from may still be running and
-> still holding a GPU.
+> Disconnecting does not stop a container. It may still be running and holding a
+> GPU.
 
-See also: [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes)
+See [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes) for which
+modes keep running after a disconnect.
 
 ### The VPN Alternative
 
 With a connection to the campus VPN, the launch URL works as printed and no
 tunnel is required. Either route works. The VPN involves fewer steps to
-remember. A tunnel involves less to install and does not route the rest of the
+remember. A tunnel involves less to install and does not route the rest of your
 machine's traffic through campus.
 
 A tunnel or the VPN is needed only for container ports, such as a Jupyter
 server started by `launch.sh`. Neither is needed for `ssh` to the login node or
-for Datahub in a browser.
-
-See also: [Datahub in the Browser](datahub-in-the-browser.md)
+for Datahub in a browser. See [Datahub in the Browser](datahub-in-the-browser.md)
+for the browser route.
 
 ## Reaching a Port From the Login Node
 
@@ -271,10 +274,11 @@ kubectl port-forward pods/<pod-name> <port>:8888
 
 Combined with a
 [Tunnel to a Port on the Login Node](#tunnel-to-a-port-on-the-login-node), the
-port is reachable from a local machine.
-
-See also: [Building & Publishing a Custom Image](../environments/building-a-custom-image.md) ·
+port is reachable from a local machine. See
+[Building & Publishing a Custom Image](../environments/building-a-custom-image.md)
+for custom images and
 [TensorBoard & Other Dashboards](../running-jobs/watching-your-job.md#tensorboard--other-dashboards)
+for dashboards.
 
 ## Connection Failures
 
@@ -283,7 +287,7 @@ See also: [Building & Publishing a Custom Image](../environments/building-a-cust
 | Password refused | An incorrect username format. Use `username`, not `username@ucsd.edu`, with the AD password. |
 | The connection hangs after the password | Duo approval is still pending on the phone. |
 | `Connection timed out` from off campus | A network that blocks outbound SSH, such as a hotel, a conference, or some corporate networks. The VPN is not required for `ssh`, but connecting to it routes around a block of this kind. |
-| A host key warning | Do not accept it without checking. Where no change was announced, contact [parasol@ucsd.edu](mailto:parasol@ucsd.edu) before removing the stored key. |
+| A host key warning | Do not accept it without checking. If no change was announced, contact [parasol@ucsd.edu](mailto:parasol@ucsd.edu) before removing the stored key. |
 | It connects, but nothing launched will start | The cause is not the connection. See [Sign-In & Session Problems](sign-in-and-session-problems.md). |
 | `channel N: open failed: connect failed: Connection refused` on a forwarded port | A wrong remote port number, or a local port already in use. See [Refused Tunnel Connections](#refused-tunnel-connections). |
 

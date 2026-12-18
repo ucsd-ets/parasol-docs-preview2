@@ -2,17 +2,18 @@
 
 The cards and Multi-Instance GPU (MIG) slices listed here cover the many
 configurations that can back a GPU class, and not every configuration is in
-service in every quarter. A session requests a class, not a card; see
+service in every quarter. A session requests a class, not a card. See
 [GPU Class Sizes](gpu-classes.md#gpu-class-sizes).
 
 ## Specifications
 
 The tables group cards by architecture, oldest first, and list the MIG slices
-cut from a card after it. [Workloads by GPU Class](workloads-by-gpu-class.md)
-lists the cards and slices behind each class.
+cut from a card after it. See
+[Workloads by GPU Class](workloads-by-gpu-class.md) for the cards and slices
+behind each class.
 
 Bandwidth is peak memory bandwidth. A slice's bandwidth is its share of the
-card's and is nominal; see [MIG Slices](#mig-slices). The chip column gives the
+card's and is nominal. See [MIG Slices](#mig-slices). The chip column gives the
 GPU chip and its compute capability, written as the `sm_` target that CUDA
 builds and error messages use.
 
@@ -49,9 +50,9 @@ Ada Lovelace cards have fourth-generation tensor cores, which add FP8.
 ### Hopper
 
 Hopper cards have fourth-generation tensor cores and the Transformer Engine,
-which runs FP8. The H100s on PARASOL (formerly DSMLP) are the PCIe variant, with HBM2e memory at
-2,000 GB/s. The SXM variant has HBM3 at 3,350 GB/s, so a PCIe H100 has about 60
-percent of an SXM H100's bandwidth.
+which runs FP8. The H100s on PARASOL (formerly DSMLP) are the PCIe variant, with
+HBM2e memory at 2,000 GB/s. The SXM variant has HBM3 at 3,350 GB/s, so a PCIe
+H100 has about 60 percent of an SXM H100's bandwidth.
 
 | Card or slice | Memory | Bandwidth | Chip | Notes |
 |---|---|---|---|---|
@@ -91,15 +92,16 @@ profile.
 
 As of Fall 2026, PARASOL supports CUDA 12 and CUDA 13. The standard GPU image,
 `scipy-ml-notebook`, includes CUDA 12. The image's Dockerfile records its exact
-toolkit version; see
-[Finding the Package List](../environments/standard-images.md#finding-the-package-list).
-For a custom image that carries its own toolkit, see
-[Custom CUDA Toolkits](../environments/building-a-custom-image.md#custom-cuda-toolkits).
+toolkit version. See
+[Finding the Package List](../environments/standard-images.md#finding-the-package-list)
+for where to find it, and
+[Custom CUDA Toolkits](../environments/building-a-custom-image.md#custom-cuda-toolkits)
+for a custom image that carries its own toolkit.
 
 ## CUDA Profiling
 
-Three profilers work on PARASOL. GPU performance counters are open to users
-inside the container, so each can collect hardware metrics.
+Three profilers work on PARASOL. GPU performance counters are open to you inside
+the container, so each can collect hardware metrics.
 
 | Profiler | Shows | Output |
 |---|---|---|
@@ -152,3 +154,10 @@ with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
 
 print(prof.key_averages().table(sort_by="cuda_time_total", row_limit=10))
 ```
+
+## Obsolete GPU Inventory
+
+A `cuda.md` file in the `ucsd-ets/dsc200-notebook` repository publishes a table
+of GPU models, counts and node names dated Fall 2020. It is not current. Do not
+size work from it. GPUs are requested by class label. See
+[GPU Classes](gpu-classes.md) for requesting one.

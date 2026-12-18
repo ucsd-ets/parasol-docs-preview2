@@ -38,8 +38,8 @@ larger device fails with a CUDA out-of-memory error whenever the session lands
 on the smaller one. Size work for the smallest device listed for the class.
 
 The Turing cards, the RTX 2080 Ti in `small` and the Titan RTX in `medium`, have
-neither BF16 nor FlashAttention 2. Code that requires either fails or runs
-slower on those cards. FP16 mixed precision runs on every device listed. See
+neither BF16 nor FlashAttention 2. Code that needs either fails or runs slower
+on those cards. FP16 mixed precision runs on every device listed. See
 [GPU Hardware & CUDA](gpu-hardware.md).
 
 ## `xsmall`
@@ -150,7 +150,7 @@ experiments.
 | Neural-operator training on fluid-dynamics or climate data with large batches | Research | Full training |
 
 A 70B model at BF16 needs about 140 GB for its weights, more than any single
-card has. Work across several GPUs is a separate request; see
+card has. Work across several GPUs is a separate request. See
 [Multiple GPUs](gpu-classes.md#multiple-gpus).
 
 ### `xlarge` Hardware

@@ -1,9 +1,9 @@
 # Setting Up a Research Lab
 
-This page is for faculty arranging Datahub and PARASOL (formerly DSMLP) access for a research
-group. [Research on PARASOL](individual-researcher.md) covers researchers working
-on their own. [Teaching with Datahub and PARASOL](instructor-or-ta.md) covers
-course setup.
+This page is for faculty arranging PARASOL (formerly DSMLP) and Datahub access
+for a research group. For researchers working on their own, see
+[Research on PARASOL](individual-researcher.md). For course setup, see
+[Teaching with PARASOL and Datahub](instructor-or-ta.md).
 
 ## Platform Suitability
 
@@ -33,22 +33,21 @@ from the shared research pool is subject to it. See
 
 ## Routes to Capacity
 
-A lab may combine the three routes to capacity.
+You can combine the three routes to capacity.
 
 | Route | Provides | Cost |
 |---|---|---|
-| The shared research pool | A baseline allocation, with boosts when capacity frees up, most notably over Summer | None. Access is by request. |
-| A lab workspace with its own quota | Guaranteed access up to the group's quota, date-aware so that it can flex around the group's deadlines | None for compute. [Cost](#cost) describes storage charges. |
+| The shared research pool | A baseline allocation, with boosts when capacity frees up, most notably over Summer | None. Access is automatic. |
+| A lab workspace with its own quota | Guaranteed access up to the group's quota, date-aware so that it can flex around the group's deadlines | None for compute. See [Cost](#cost) for storage charges. |
 | Contributing hardware (pilot) | Exclusive reservation rights over the contributed capacity | Purchase of the hardware. See [Contributing Hardware (Pilot)](#contributing-hardware-pilot) |
 
 ### Cost
 
 Compute is provided at no charge, and there is no compute recharge or
-chargeback mechanism.
-[Workspace and Personal Quotas](workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas)
-sets out storage charges.
-[Self-Supporting Programs](reference/policy.md#self-supporting-programs) covers
-cost recovery for work within a self-supporting program.
+chargeback mechanism. Storage charges are in
+[Workspace and Personal Quotas](workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas).
+Work within a self-supporting program is subject to cost recovery; see
+[Self-Supporting Programs](reference/policy.md#self-supporting-programs).
 
 ## Establishing a Lab Workspace
 
@@ -64,7 +63,7 @@ Request a lab workspace from
 [Research IT](https://research-it.ucsd.edu/computing/index.html) or at
 [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu). Include:
 
-- The members of the group, and who besides the PI should be able to manage it
+- The members of the group, and who besides you should be able to manage it
 - What the group runs: frameworks, model sizes, and whether GPU memory or GPU
   count is the binding constraint
 - The data: how much, where it currently resides, and its classification
@@ -73,25 +72,25 @@ Request a lab workspace from
 ### Workspace Manager Permissions
 
 A workspace manager may view the group's reservations, book on a member's
-behalf, cancel members' bookings, and waive a cancellation charge, and may
-arrange GPU loans with another group in the same cohort where the cohort allows
-them. A booking made on a member's behalf is charged to the member's budget. A
-manager may not edit Service Unit budgets, group limits, or the workspace length
-cap from the application. Those are administrative actions, requested
-by ticket. See
-[Administrative Requests](reference/getting-help.md#administrative-requests).
-[Managing a Group](reference/managing-a-group.md) describes privilege tiers.
+behalf, cancel members' bookings, and arrange GPU loans with another group in
+the same cohort (see [Cohorts](#cohorts)) where the cohort allows them. A
+booking made on a member's behalf is charged to the member's budget in Service
+Units (SU), a usage credit for GPU time. A cancellation charge in a lab cannot
+be waived. A manager may not edit SU budgets, group limits, or the workspace
+length cap from the application. Those are administrative actions, requested by
+ticket. See [Administrative Requests](reference/getting-help.md#administrative-requests)
+and [Managing a Group](reference/managing-a-group.md).
 
 ## Storage
 
 ### Home Directories
 
-Each member's research home directory is established at provisioning, alongside
-group shared space and any external mounts.
+Each member's research home directory is set up with the workspace, alongside
+group shared space and any external mounts. See
 [Where Files Live](workspaces-and-storage/your-files-and-quotas.md#where-files-live)
-describes the directories.
+for the directories and
 [Workspace and Personal Quotas](workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas)
-gives home directory sizes.
+for home directory sizes.
 
 ### Shared Lab Space
 
@@ -108,31 +107,32 @@ containers. Capacity thresholds govern what is mounted where. See
 
 ### Sharing with Collaborators
 
+For sharing with collaborators inside and outside UC San Diego, through group
+permissions and public access, see
 [Inside the Workspace](workspaces-and-storage/moving-and-sharing-data.md#inside-the-workspace)
 and
-[Sharing with People Who Have No Cluster Account](workspaces-and-storage/moving-and-sharing-data.md#sharing-with-people-who-have-no-cluster-account)
-describe sharing with collaborators inside and outside UC San Diego, through
-group permissions and public access.
+[Sharing with People Who Have No Cluster Account](workspaces-and-storage/moving-and-sharing-data.md#sharing-with-people-who-have-no-cluster-account).
 
 ### Data Classification
 
-Data classified P4, such as clinical records or export-controlled information,
-may not be used on PARASOL. Data classified P3 may be permitted after review.
-[Data Classification](reference/policy.md#data-classification) describes the
-review and gives the vetting period. Raise either classification in the initial
-workspace request rather than later.
+Policy prohibits highly sensitive data (P4), such as clinical records or
+export-controlled material, on PARASOL. Legally or contractually protected data
+(P3) may be permitted after IT Services (ITS) reviews a request. State the
+classification of your data in the initial workspace request rather than later.
+See [Data Classification](reference/policy.md#data-classification) for the review
+and the vetting period.
 
 ## Compute Allocation
 
-From Fall 2026, a reservation system manages GPU access. See
+A reservation system manages GPU access. See
 [GPU Access](gpu-access/README.md).
 
 ### GPU Classes
 
-GPUs are allocated in five size classes. See
-[GPU Classes](gpu-access/gpu-classes.md). Each workspace is given access to one
-or more classes, matching its anticipated work.
-[Workloads by GPU Class](gpu-access/workloads-by-gpu-class.md) gives examples of
+GPUs are allocated in five size classes. Each workspace is given access to one
+or more classes, matching its anticipated work. See
+[GPU Classes](gpu-access/gpu-classes.md), and
+[Workloads by GPU Class](gpu-access/workloads-by-gpu-class.md) for examples of
 research work at each class.
 
 ### Group Quota
@@ -148,33 +148,33 @@ permanent allocation. See
 ### Borrowing and Seniority
 
 Last-minute work may use idle capacity beyond the group's quota, so a group that
-has exhausted its share can still obtain GPUs that would otherwise be idle.
-[Borrowing Beyond Quota](gpu-access/quotas-and-availability.md#borrowing-beyond-quota)
-describes borrowing, including how far ahead it applies.
+has exhausted its share can still get GPUs that would otherwise be idle. See
+[Borrowing Beyond Quota](gpu-access/quotas-and-availability.md#borrowing-beyond-quota),
+which also says how far ahead borrowing applies.
 
-Borrowing carries a seniority. Course workspaces always hold senior borrowing
-rights. Hardware contributors are granted junior borrowing rights. A junior
-borrower may borrow only the idle capacity above a deeper reserve floor, so it
-reaches idle capacity later than a senior borrower does. Seniority applies only
-when a reservation is made. Once admitted, a junior borrower's reservation is
-protected like any other for its full length.
+Borrowing rights are ranked. Course workspaces always hold senior borrowing
+rights. A junior borrower may borrow only the idle capacity above a deeper
+reserve floor (see
+[The Reserve Floor](gpu-access/quotas-and-availability.md#the-reserve-floor)),
+so it reaches idle capacity later than a senior borrower does. Seniority applies
+only when a reservation is made. Once admitted, a junior borrower's reservation
+is protected like any other for its full length.
 
 ### Service Unit Budgets
 
 Service Unit budgets divide a group's capacity among its members by the same
-mechanism that courses use to divide capacity across a roster. See
-[Service Units & Budgets](gpu-access/service-units-and-budgets.md). A lab's
-budget and length cap start at the same defaults as a course's, and are changed
-on the PI's request. See
-[Budget Windows & Cadences](gpu-access/service-units-and-budgets.md#budget-windows--cadences).
-Budgets are set administratively, and changes are requested by ticket. See
-[Administrative Requests](reference/getting-help.md#administrative-requests).
+mechanism that courses use to divide capacity across a roster. A lab's budget and
+length cap start at the same defaults as a course's, and are changed on your
+request. Budgets are set administratively, and changes are requested by ticket.
+See [Service Units & Budgets](gpu-access/service-units-and-budgets.md),
+[Budget Windows & Cadences](gpu-access/service-units-and-budgets.md#budget-windows--cadences),
+and [Administrative Requests](reference/getting-help.md#administrative-requests).
 
 ### Cohorts
 
 A cohort is a collection of groups whose quotas may sum to more than the
-physical capacity allocated to it, so availability can read zero while a group
-still has headroom. See
+physical capacity allocated to it, so the reservation app can show no
+availability while a group is still under its quota. See
 [Cohorts](gpu-access/quotas-and-availability.md#cohorts).
 
 ### Manager Reports
@@ -187,25 +187,16 @@ group alone.
 
 ### Reservation Events
 
-The reservation system reports on each GPU session with Kubernetes events,
-shown by `kubectl describe pod`, and by `kubectl get events` after the pod is
-gone. [Reservation Events](reference/reservation-events.md) defines each event:
-
-- While a session waits: `WaitingForReservation`, `ReservationFull`,
-  `ReservationTooSmall`, `OnDemandLeaseDenied`, `OnDemandLeaseRejected`,
-  `OnDemandAdmissionPaused`, `UnknownGpuClass`, `NoReservation`,
-  `NoGpuRequest`, `AnnotationIgnored`, `NoMatchingNode`, `WaitingForNode`.
-- When it is admitted: `RuntimeGuaranteed`, `ReservationRelinked`,
-  `OverstayRelinked`, `BestEffortAdmitted`.
-- When it is stopped: `Preempted`, `ReservationCancelled`,
-  `ReservationReassigned`.
+The reservation system explains why a GPU session is waiting or was stopped in
+events on the pod. See [Reservation Events](reference/reservation-events.md) for
+each one.
 
 ## Contributing Hardware (Pilot)
 
 A pilot is evaluating the placement of GPUs or servers that research labs and
-schools contribute to the cluster. The pilot is expected to continue through Spring 2027, when
-ITS will determine whether the capability can be made available to a broader
-audience.
+schools contribute to the cluster. The pilot is expected to continue through
+Spring 2027, when ITS will determine whether the capability can be made
+available to a broader audience.
 
 ### Contributor Entitlements
 
@@ -217,11 +208,6 @@ Contributors receive:
   it needs them.
 - Access to the campus-wide shared research pool, like any other research
   group.
-- Access to near-term, otherwise idle capacity across the cluster through
-  junior borrowing. See
-  [Borrowing and Seniority](#borrowing-and-seniority). Borrowing is the route
-  by which a lab reaches beyond its own contribution when GPUs would otherwise
-  be idle.
 - The ability to loan capacity and privileges to other groups temporarily.
 
 ### Idle Contributed Capacity
@@ -240,9 +226,8 @@ purchase and not after delivery.
 
 ### Standard Images
 
-The standard software images suffice for most groups.
-[Standard Images](environments/standard-images.md#standard-images) describes
-them.
+The standard software images suffice for most groups. See
+[Standard Images](environments/standard-images.md#standard-images).
 
 ### Lab Images
 
@@ -269,61 +254,59 @@ inside the container, which constrains how dependencies are installed. See
 
 Direct new members to [Research on PARASOL](individual-researcher.md), which
 assumes a shell and covers launching, storage, and the GPU model. Brief new
-members on three points: the group's storage conventions, the GPU class its work
-requires, and the reclaiming of an idle GPU session. See
+members on four points: the workspace ID to pass with `-W` on every launch, the
+group's storage conventions, the GPU class its work needs, and how idle culling
+stops an idle GPU session. See
 [What Counts as Idle](gpu-access/what-ends-a-session.md#what-counts-as-idle).
 
 ### Recommended Practices
 
-- Checkpoint long-running work. Runtime limits, idle culling, and preemption all
-  end containers for reasons unrelated to the code they run. See
+- Checkpoint long-running work. See
   [Checkpointing & Logging Long Runs](running-jobs/checkpointing.md).
-- Book the smallest class that fits. A larger class is not faster for a model
-  that fits in a smaller one. It is scarcer and more expensive.
+- Book the smallest class that fits: a larger class is not faster for a model
+  that fits in a smaller one, and it is scarcer and more expensive.
 - Shut down containers that nobody is using. An idle container continues to
   hold its CPU, memory, and GPU against the group's quota.
-- Cancel unused windows. Canceling at least 24 hours ahead costs nothing. A
+- Cancel unused bookings. Canceling at least 24 hours ahead costs nothing. A
   later cancellation, or a missed booking, is charged. See
   [The Cancellation Penalty](gpu-access/service-units-and-budgets.md#the-cancellation-penalty).
 
 ### Off-Peak Discounts
 
 Off-peak discounts make work that can run at midday or overnight both cheaper
-and faster to obtain. See
+and faster to get. See
 [Peak & Off-Peak Hours](gpu-access/service-units-and-budgets.md#peak--off-peak-hours).
 
 ### Scheduled Maintenance
 
 Datahub may be unavailable during scheduled weekly maintenance for
-time-sensitive updates or security patches. Quarterly maintenance
-terminates all running jobs, and long-running work must be checkpointed or
-completed before that window.
-[Scheduled Maintenance](reference/policy.md#scheduled-maintenance) gives both
-schedules.
+time-sensitive updates or security patches. Quarterly maintenance ends every
+running job, so checkpoint or complete long-running work before that window. See
+[Scheduled Maintenance](reference/policy.md#scheduled-maintenance) for both
+schedules and
 [Maintenance Closures](gpu-access/what-ends-a-session.md#maintenance-closures)
-describes the effect on sessions.
+for the effect on sessions.
 
 ### Membership Changes
 
 Members join and leave a lab, and access has an end. Files do not leave with a
-departing member. Establish what becomes of a departing member's files.
-[When Access Starts & Ends](access/when-access-starts-and-ends.md) describes the
-end of access.
+departing member. Establish what becomes of a departing member's files. See
+[When Access Starts & Ends](access/when-access-starts-and-ends.md).
 
 ## Policy
 
-[Policy](reference/policy.md) sets out conditions of use, including data
-classification, appropriate use, hosting of externally available services, and
-availability and reliability.
+See [Policy](reference/policy.md) for conditions of use, including appropriate
+use, hosting of externally available services, and availability and
+reliability.
 
 ## Support
 
 | Service | Contact |
 |---|---|
-| Datahub and PARASOL, including research work | [parasol@ucsd.edu](mailto:parasol@ucsd.edu) |
+| PARASOL and Datahub, including research work | [parasol@ucsd.edu](mailto:parasol@ucsd.edu) |
 | Research IT, which also answers research questions | [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu), [research-it.ucsd.edu](https://research-it.ucsd.edu/computing/index.html) |
-| IT Service Desk | [support.ucsd.edu](https://support.ucsd.edu/) |
+| ITS Service Desk | [support.ucsd.edu](https://support.ucsd.edu/) |
 
-[Response Targets](reference/getting-help.md#response-targets) gives ITS
-response targets. [Getting Help](reference/getting-help.md) lists all support
-routes.
+See [Response Targets](reference/getting-help.md#response-targets) for ITS
+response targets and [Getting Help](reference/getting-help.md) for every support
+route.

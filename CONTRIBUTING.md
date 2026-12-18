@@ -5,8 +5,8 @@ Thanks for wanting to improve the PARASOL documentation.
 ## How changes get made
 
 This repository is a **published snapshot**. The editable source lives in a
-private repository maintained by UC San Diego Educational Technology Services,
-and every publish overwrites this one wholesale.
+private repository maintained by UC San Diego IT Services (ITS), and every
+publish overwrites this one wholesale.
 
 That means:
 

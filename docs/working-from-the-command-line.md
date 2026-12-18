@@ -1,17 +1,17 @@
 # Working from the Command Line
 
-This page is for reaching a course environment from a terminal. It assumes a
-terminal and the `ssh` command, and no knowledge of Kubernetes, Docker, or Linux
-administration.
+This page is for students who reach a course environment from a terminal. It
+assumes you can use a terminal and the `ssh` command, and it assumes no
+knowledge of Kubernetes, Docker, or Linux administration.
 
 ## Access
 
-Every student enrolled in a course that uses Datahub already has command-line
-access. No form or request is required. The shell reaches the same environment
-as [Using Datahub in a Course](student-in-a-course.md) and adds jobs that
-survive a disconnect, GPU classes not offered in the course menu, and a desktop
-editor. [Projects & Independent Study](student-project.md) covers work outside
-a course.
+If you are enrolled in a course that uses Datahub, you already have
+command-line access. You do not need to request it. The shell reaches the same
+environment as [Using Datahub in a Course](student-in-a-course.md) and adds jobs
+that survive a disconnect, GPU classes not offered in the course menu, and a
+desktop editor. For work outside a course, see
+[Projects & Independent Study](student-project.md).
 
 ## Obtaining a Terminal
 
@@ -25,14 +25,13 @@ for quick commands, and it ends when the session ends.
 
 ### SSH to the Login Node
 
-The login node accepts Active Directory (AD) credentials. See
-[Connecting over SSH](access/the-login-node.md#connecting-over-ssh). Duo
-applies. [Duo Authentication](access/the-login-node.md#duo-authentication)
-gives the interval. The VPN is not required for `ssh` and is required only to
-reach a port inside a container. See
-[VPN Requirement](access/the-login-node.md#vpn-requirement).
-SSH is the route that allows work to be started and left running after
-disconnection.
+The login node accepts your Active Directory (AD) credentials, and Duo applies;
+see [Connecting over SSH](access/the-login-node.md#connecting-over-ssh) and
+[Duo Authentication](access/the-login-node.md#duo-authentication) for the
+interval. The VPN is not required for `ssh`. It is required only to reach a port
+inside a container; see
+[VPN Requirement](access/the-login-node.md#vpn-requirement). Over SSH you can
+start work and leave it running after you disconnect.
 
 ### Use of the Login Node
 
@@ -43,8 +42,8 @@ container, not on the login node.
 
 ### Concurrent Browser and Shell Sessions
 
-Launching a container from `dsmlp-login` while a Datahub session is open is
-ordinary use. A member may have one Datahub session running at a time. See
+You can launch from `dsmlp-login` while a Datahub session is open. You can have
+one Datahub session running at a time. See
 [Concurrent Datahub Sessions](access/datahub-in-the-browser.md#concurrent-datahub-sessions).
 Shell, VS Code, and batch jobs are not limited by it, and any number of them
 may run at once. The limit on all of them together is the total CPU, memory,
@@ -55,8 +54,8 @@ and GPU across everything running. See
 
 The wrapper scripts set defaults and hand off to `launch.sh`.
 `launch-scipy-ml.sh` starts the GPU-capable image, and `launch-datascience.sh`
-starts the CPU image.
-[`launch.sh` Reference](running-jobs/launch-sh-reference.md) lists the flags.
+starts the CPU image. See the
+[`launch.sh` Reference](running-jobs/launch-sh-reference.md) for the flags.
 
 ```bash
 launch-scipy-ml.sh -W DSC40_FA26_001  # GPU-capable image, wrapper defaults
@@ -68,83 +67,88 @@ launch.sh -h                          # the flag summary, from the tool itself
 Bare `launch.sh` starts a smaller container than the wrappers do, so switching
 from a wrapper to `launch.sh` directly reduces the CPU and memory a container
 receives. Neither set of defaults matches the resources a browser session
-starts with, which come from the course's spawn configuration. The command-line
-defaults and the browser figure describe different things.
-[Default Resources](running-jobs/launch-sh-reference.md#default-resources)
-gives all three.
+starts with, which come from the course's spawn configuration. See
+[Default Resources](running-jobs/launch-sh-reference.md#default-resources) for
+all three.
 
 ### Requesting Resources
 
-Resources are requested with flags at launch:
+Request resources with flags at launch:
 
 ```bash
 launch-scipy-ml.sh -W DSC40_FA26_001 -c 4 -m 16 -g 1 -l gpu-class=medium   # 4 CPU, 16GB RAM, 1 GPU
 ```
 
-Limits apply at three tiers: a single pod, a namespace in total, and a higher
-tier available on request. Confusing the tiers is the usual cause of a job that
-will not schedule. A single container cannot request the namespace's full
-memory total.
-[Resource Tiers](running-jobs/launch-sh-reference.md#resource-tiers) gives the
-figures for each tier. A request for the third tier states what the resources
+Three limits apply: a single pod (one running container), a namespace
+(everything you are running, counted together), and a higher tier available on
+request. Confusing the tiers is the usual cause of a job that will not schedule.
+A single container cannot request the namespace's full memory total. See
+[Resource Tiers](running-jobs/launch-sh-reference.md#resource-tiers) for the
+figures for each tier. In a request for the third tier, say what the resources
 are for. See
 [Administrative Requests](reference/getting-help.md#administrative-requests).
 
 ### Requests and Limits
 
 The memory named at launch is a limit, not a guarantee. A job that ran on one
-day can be `OOMKilled` (out-of-memory) on a busier node without reaching that
-limit.
+day can be killed for running out of memory (`OOMKilled`) on a busier node
+without reaching that limit. See
 [Resource Requests and Limits](running-jobs/launch-sh-reference.md#resource-requests-and-limits)
-describes the amount `launch.sh` guarantees.
+for the amount `launch.sh` guarantees.
 
 ### Selecting a Workspace
 
-A member of more than one workspace selects the workspace with `-W`. See
+Name the workspace with `-W` on every launch, even if you belong to only one.
+See
 [Belonging to Several Workspaces](workspaces-and-storage/what-a-workspace-is.md#belonging-to-several-workspaces).
 
 ```bash
 launch-scipy-ml.sh -W DSC40_FA26_001
 ```
 
-Pass `-W` on a GPU launch even with only one workspace. It decides which
-workspace's budget the session is charged to, and which bookings it can claim;
-see [Reservations from the Command Line](#reservations-from-the-command-line).
+`-W` decides which workspace's files are mounted and, on a GPU launch, which
+workspace is charged and which bookings the launch can claim; see
+[Reservations from the Command Line](#reservations-from-the-command-line).
 
 ## Selecting a GPU Class
 
-The browser offers the environments a course has configured. From the shell, a
-GPU class is requested directly:
+The browser offers the environments a course has configured. From the shell,
+request a GPU class directly with `-l gpu-class=<class>`, which sets the pod's
+`gpu-class` label:
 
 ```bash
 launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium
 ```
 
-[GPU Class Sizes](gpu-access/gpu-classes.md#gpu-class-sizes) lists the classes
-and their memory sizes. Request the smallest class the model fits within. See
-[Choosing a Class](gpu-access/gpu-classes.md#choosing-a-class). A larger class
-is not faster for a model that fits in a smaller one, and it is scarcer and
-draws more budget.
-[Workloads by GPU Class](gpu-access/workloads-by-gpu-class.md) gives examples of
+Request the smallest class the model fits within: a larger class is not faster
+for a model that fits in a smaller one, and it is scarcer and draws more budget.
+See [GPU Class Sizes](gpu-access/gpu-classes.md#gpu-class-sizes) for the classes
+and their memory sizes,
+[Choosing a Class](gpu-access/gpu-classes.md#choosing-a-class), and
+[Workloads by GPU Class](gpu-access/workloads-by-gpu-class.md) for examples of
 the work each class suits.
 
-`-v` limits a session to one GPU model within its class, and is for a session
-launched without a booking only; see
+`-v` restricts a session to one GPU model within its class. Use it only when
+launching without a booking; see
 [Node Selection](running-jobs/launch-sh-reference.md#node-selection).
 
 ### Workspace Class Grants
 
 Each workspace is granted one or more GPU classes, and a request for a class
-the workspace was not granted is refused. The refusal is not a fault. Adding a
-class is a request for the instructor to make. See
+the workspace was not granted is refused. This is expected. To add a class, ask
+your instructor to request it. See
 [Workspace Class Grants](gpu-access/gpu-classes.md#workspace-class-grants).
 
 ### Pending GPU Launches
 
-A GPU launch waits in `Pending` until the reservation system admits it. The
-reason for a wait is in the events that `kubectl describe pod` shows; see
-[Reservation Events](#reservation-events). A pending GPU pod with no event from
-the reservation system is usually missing its `gpu-class` label. See
+A GPU launch waits in `Pending`, the status of a pod that has not started, until
+the reservation system admits it. While it waits, `kubectl describe pod`, where
+`kubectl` is the Kubernetes command-line tool, also shows a `FailedScheduling`
+event from the Kubernetes scheduler. That event is normal for every GPU pod that
+has not been admitted yet. The reason for the wait is in the reservation
+system's events beside it; see [Reservation Events](#reservation-events). A
+pending GPU pod with no event from the reservation system is usually missing its
+`gpu-class` label, the one that the `-l` flag sets. See
 [Missing or Misspelled Class Label](gpu-access/gpu-classes.md#missing-or-misspelled-class-label).
 
 ## Job Modes and Limits
@@ -167,14 +171,14 @@ launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -B -- python train
 
 The `--` separator divides `launch.sh`'s own options from those of the command
 being run. Without it, the launcher attempts to interpret the program's
-arguments as its own.
-[Option Separator](running-jobs/launch-sh-reference.md#option-separator)
-describes the separator.
+arguments as its own. See
+[Option Separator](running-jobs/launch-sh-reference.md#option-separator).
 
 ### Reattaching to a Background Job
 
 `-b` returns to the login node with the container still running.
-`kubesh <pod-id>` reattaches to it. Leaving with `exit` stops neither the
+`kubesh <pod-id>`, which opens a shell in a running container from the login
+node, reattaches to it. Leaving with `exit` stops neither the
 container nor the processes started in it. `kubectl delete pod <pod-id>` stops
 both.
 A backgrounded container holds its resources until you delete it. See
@@ -193,23 +197,21 @@ label. See
 
 ### Runtime Limit
 
-Jobs default to 6 hours, and up to 12 hours may be set at launch. See
-[The Runtime Limit](running-jobs/job-modes-and-limits.md#the-runtime-limit).
-A booking does not lift the runtime limit. See
+A job runs for 6 hours by default. You can set up to 12 at launch. A booking
+does not lift the runtime limit. See
+[The Runtime Limit](running-jobs/job-modes-and-limits.md#the-runtime-limit) and
 [Reservation Length and Session Runtime](gpu-access/reservations.md#reservation-length-and-session-runtime).
 
 ### Idle Culling
 
-A container holding a GPU it has stopped using is reclaimed. Backgrounding a
-job does not exempt it. The test is whether the GPU is doing anything, not
-whether a session is attached.
-[What Counts as Idle](gpu-access/what-ends-a-session.md#what-counts-as-idle)
-gives the criteria.
+Idle culling stops a container that holds a GPU it has stopped using.
+Backgrounding a job does not exempt it. The test is whether the GPU is doing
+anything, not whether a session is attached. See
+[What Counts as Idle](gpu-access/what-ends-a-session.md#what-counts-as-idle).
 
 ### Checkpointing
 
-Runtime limits, idle culling, and reservation windows can each end a container
-without any fault in the code. Checkpoint long-running work. See
+Checkpoint long-running work. See
 [Checkpointing & Logging Long Runs](running-jobs/checkpointing.md).
 
 ### Unused Containers
@@ -220,9 +222,9 @@ containers that are not in use.
 ## Editing in Visual Studio Code
 
 Visual Studio Code (VS Code) is supported through Remote-SSH over a
-ProxyCommand. The ProxyCommand launches the container by way of the login node,
-and `launch.sh -H` starts an SSH server inside it for VS Code to attach to.
-[Remote Editor Setup](access/remote-editor-setup.md) describes the setup.
+ProxyCommand. The ProxyCommand launches the container through the login node,
+and `launch.sh -H` starts an SSH server inside it for VS Code to attach to. See
+[Remote Editor Setup](access/remote-editor-setup.md).
 
 Use one Host entry per course. Reusing a single entry across courses causes the
 host keys to collide, and the resulting failure presents as a security warning
@@ -247,64 +249,56 @@ you install the key once, on the login node. See
 
 If a GPU session ends and none of these statuses applies, the usual cause is
 the reservation system: the session was past its guarantee and was preempted,
-or its reservation was cancelled or given to a teammate. `kubectl get events`
+which means it was stopped because its GPU was needed, or its reservation was
+cancelled or given to a teammate. `kubectl get events`
 shows which, for about an hour afterwards; see
-[Reservation Events](#reservation-events).
-[Error Messages](reference/error-messages.md) lists error text, causes, and
+[Reservation Events](#reservation-events). See
+[Error Messages](reference/error-messages.md) for error text, causes, and
 fixes.
 
 ## Reservations from the Command Line
 
 > [!WARNING]
-> Launching a GPU session without a reservation creates one and draws on the
-> Service Unit budget, from the shell as from the browser. There is no
-> exploratory launch that is free of charge. Starting an eligible session
-> authorizes the spend, and a script that launches in a loop can exhaust a
-> term's budget. See
+> Launching a GPU session without a booking creates a lease and draws on your
+> Service Unit (SU) budget, a usage credit for GPU time, from the shell as from
+> the browser. There is no exploratory launch that is free of charge. Starting an
+> eligible session authorizes the spend, and a script that launches in a loop can
+> exhaust a budget window. See
 > [On-Demand Lease Charges](gpu-access/service-units-and-budgets.md#on-demand-lease-charges).
 
-A launch without a booking holds an on-demand lease of 1 hour 10 minutes and
+A launch without a booking holds an on-demand lease of 1 hour by default and
 is charged for the time the session uses within it. For a longer guarantee,
-open the reservation app at
+declare a runtime at launch (see
+[Declaring a Runtime](gpu-access/reservations.md#declaring-a-runtime)), or open
+the reservation app at
 [reserve.dsmlp.ucsd.edu](https://reserve.dsmlp.ucsd.edu/) once the session is
 running and use [Extend](gpu-access/reservations.md#extend).
 
 `-W` decides which workspace a GPU launch is charged to, and which bookings it
 can claim. A GPU launch without `-W` is charged to `ORG_ON_DEMAND`, the default
 workspace, and never claims a course booking. See
-[Claiming a Booking](gpu-access/reservations.md#claiming-a-booking).
-
-[GPU Access](gpu-access/README.md) covers booking, the cost of each class, the
-cancellation penalty, and overstay.
+[Claiming a Booking](gpu-access/reservations.md#claiming-a-booking). For
+booking, the cost of each class, the cancellation penalty, and overstay, see
+[GPU Access](gpu-access/README.md).
 
 ### Reservation Events
 
-The reservation system reports on a GPU session with Kubernetes events, shown by
-`kubectl describe pod`, and by `kubectl get events` after the pod is gone.
-[Reservation Events](reference/reservation-events.md) defines each one:
-
-- While a session waits: `WaitingForReservation`, `ReservationFull`,
-  `ReservationTooSmall`, `OnDemandLeaseDenied`, `OnDemandLeaseRejected`,
-  `OnDemandAdmissionPaused`, `UnknownGpuClass`, `NoReservation`,
-  `NoGpuRequest`, `AnnotationIgnored`, `NoMatchingNode`, `WaitingForNode`.
-- When it is admitted: `RuntimeGuaranteed`, `ReservationRelinked`,
-  `OverstayRelinked`, `BestEffortAdmitted`.
-- When it is stopped: `Preempted`, `ReservationCancelled`,
-  `ReservationReassigned`.
+The reservation system explains why a GPU session is waiting or was stopped in
+events on the pod. `kubectl describe pod` shows them, and `kubectl get events`
+shows them after the pod is gone. See
+[Reservation Events](reference/reservation-events.md) for each one.
 
 ## Custom Images
 
-A course, or occasionally an individual student, may require a library stack
-the standard images do not provide. Check what the course already provides
-before building an image. [Environments](environments/README.md) covers
-standard and custom images.
+If your course needs a library stack that the standard images do not provide, or
+you do, check what the course already provides before building an image. See
+[Environments](environments/README.md) for standard and custom images.
 
 ## Support
 
-Course questions go to the course instructor or TA. Platform questions go to
+Send course questions to your instructor or TA, and platform questions to
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu) or the
-[ITS Service Desk](https://support.ucsd.edu/). A ticket includes the course, the
-exact command run, and the full error.
-[Response Targets](reference/getting-help.md#response-targets) lists ITS
-response targets. [Getting Help](reference/getting-help.md) covers support
-routing.
+[IT Services (ITS) Service Desk](https://support.ucsd.edu/). Include the course,
+the exact command, and the full error in a ticket. See
+[Response Targets](reference/getting-help.md#response-targets) for ITS response
+targets and [Getting Help](reference/getting-help.md) for support routing.

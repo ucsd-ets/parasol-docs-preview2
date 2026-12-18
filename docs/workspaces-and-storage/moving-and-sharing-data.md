@@ -14,8 +14,8 @@ your access ends.
 
 ## Transfer Routes
 
-Files reach the cluster by one of four routes, chosen by size and by how often
-the transfer is repeated.
+Files reach the cluster by one of four routes. Choose one by size and by how
+often you repeat the transfer.
 
 | Route | Suited to |
 |---|---|
@@ -50,13 +50,13 @@ starts, because the two share a filesystem.
 git clone https://github.com/<owner>/<repo>.git
 ```
 
-A private repository requires a personal access token or an SSH key, as on a
+A private repository needs a personal access token or an SSH key, as on a
 local machine. A clone counts against quota like any other files.
 
 ## scp, sftp and rsync
 
 `scp`, `sftp`, and `rsync` run from a terminal on the local machine, not from
-the cluster. ITS recommends them for most transfers. On Windows,
+the cluster. IT Services (ITS) recommends them for most transfers. On Windows,
 [WinSCP](https://winscp.net/) provides the same function through a graphical
 interface.
 
@@ -78,7 +78,7 @@ rsync -avr <directory> <username>@dsmlp-login.ucsd.edu                   # uploa
 rsync -avr <username>@dsmlp-login.ucsd.edu:<remote-path> <local-path>    # download
 ```
 
-These tools run over `ssh` and do not require the VPN. See
+These tools run over `ssh` and do not need the VPN. See
 [Connecting over SSH](../access/the-login-node.md#connecting-over-ssh).
 
 ### Pod Messages During a Transfer
@@ -100,14 +100,14 @@ workspace listing:
 
 *Run on `dsmlp-login`*
 ```bash
-workspace -l     # prints each workspace and the path to its home directory
+workspace --list # prints each workspace and the path to its home directory
 ```
 
 Workspace home paths have the form
 `/dsmlp/workspaces-fs0*/<WORKSPACE>/home/<username>`. Team directories use the
-same prefix, with `/teams` in place of `/home`.
-[Where Files Live](your-files-and-quotas.md#where-files-live) describes the
-directory layout.
+same prefix, with `/teams` in place of `/home`. See
+[Where Files Live](your-files-and-quotas.md#where-files-live) for the directory
+layout.
 
 ## Globus
 
@@ -139,7 +139,12 @@ Setup prints a login link. Globus authenticates through CILogon.
 4. **Name the endpoint**
    Enter a recognizable endpoint name when setup asks for one.
 5. **Start the endpoint**
-   Start the endpoint with `-start &`.
+   Start the endpoint with the same program you ran setup with:
+
+    ```bash
+    ./globusconnectpersonal-<version>/globusconnectpersonal -start &
+    ```
+
 6. **Check the endpoint**
    Check the endpoint on the Globus
    [Collections](https://app.globus.org/collections?scope=administered-by-me)
@@ -165,14 +170,14 @@ keeping a copy. See
 ## Retrieving Work Before Access Ends
 
 Files become unreachable when access ends, not when they are purged. Copy them
-out before access ends. Once the environment no longer appears for a member, the
-work in it can be retrieved only by request to ITS. See
+out before access ends. Once the environment no longer appears for you, the only
+way to retrieve the work in it is to ask ITS. See
 [Effects of the End of Access](../access/when-access-starts-and-ends.md#effects-of-the-end-of-access).
 
 > [!WARNING]
 > Student home directories are not archived. Archiving covers instructor and
-> course-wide files, on request. Copy out anything a student needs to keep before
-> access ends.
+> course-wide files, on request. Copy out anything you need to keep before access
+> ends.
 
 ### Directories to Copy
 
@@ -180,13 +185,12 @@ work in it can be retrieved only by request to ITS. See
   it is kept anywhere else.
 - `teams/`, when a project's shared work is kept there.
 
-`private/` follows a member between workspaces and is kept after a course's
-access ends, until the account itself is removed. Copy it out before the
-account is removed. See
+`private/` follows you between workspaces and is kept after a course's access
+ends, until your account itself is removed. Copy it out before then. See
 [The Personal Area After a Course](../access/when-access-starts-and-ends.md#the-personal-area-after-a-course).
 
-`public/` usually holds the instructor's course material rather than a member's
-own work. Re-obtain large shared datasets from their source rather than copying
+`public/` usually holds the instructor's course material rather than your own
+work. Download large shared datasets again from their source rather than copying
 them to a laptop.
 
 A running container is not required. The container and the login node share a
@@ -207,26 +211,28 @@ to be granted.
 The `public/` directory is the sanctioned way to share files with a whole
 workspace. Every member can read everything in it. In a course, the shared
 grader account holds write permission and stages the material. In other
-workspaces, the person the workspace was set up around holds write permission.
+workspaces, write permission is set one of two ways: a single user owns the
+directory, or a workspace-wide Unix group that includes the workspace's members
+holds write permission. See
 [The Shared Workspace Area](your-files-and-quotas.md#the-shared-workspace-area)
-describes the directory.
+for the directory.
 
 `teams/` shares files with one group within the workspace instead of the whole
 workspace, such as a capstone group, a project team, or a group within a lab.
 
 ### Unreadable Files in `public/`
 
-Files staged into `public/` can arrive unreadable, because they keep the
-permissions they had at their source. To repair them, run the following as the
-account that owns the directory:
+Files copied into `public/` can arrive unreadable, because they keep the
+permissions they had at their source. To repair them, run this as the account
+that owns the directory:
 
 ```bash
 chmod -R u+rwX,go+rXs,go-w ~/public
 ```
 
 The command removes write permission for everyone other than the owner and adds
-the execute bit on directories so that they can be entered. Other permission
-changes are made by the Service Desk on request. See
+the execute bit on directories so that they can be entered. The ITS Service Desk
+makes other permission changes on request. See
 [Ownership and Permission Changes](#ownership-and-permission-changes).
 
 ## Teams and Canvas Groups
@@ -243,8 +249,8 @@ enrolled as a student and joins groups in the same way.
 Multiple group sets in one Canvas course may not work correctly. Use one group
 set per course.
 
-Group storage is provisioned separately from personal storage. Additional space
-is requested from ITS. See
+Group storage is set up separately from personal storage. Request additional
+space from ITS. See
 [Asking for More Space](your-files-and-quotas.md#asking-for-more-space).
 
 ### Team Data on the Command Line
@@ -253,17 +259,16 @@ From the command line, the team's data is requested at launch:
 
 *List your teams, then launch with one*
 ```bash
-launch-scipy-ml.sh -W <WORKSPACE> -G list      # the teams the account belongs to
+launch-scipy-ml.sh -W <WORKSPACE> -G list      # the teams you belong to
 launch-scipy-ml.sh -W <WORKSPACE> -G <teamid>  # launch with that team's data
 ```
 
 ## Ownership and Permission Changes
 
 The Service Desk adjusts file ownership and permissions on request, alongside
-resource limits and disk quotas. See
+resource limits and disk quotas. Submit a ticket when files are owned by the
+wrong account or are unreadable by the people who need them. See
 [Administrative Requests](../reference/getting-help.md#administrative-requests).
-Submit a ticket when files are owned by the wrong account or are unreadable by
-the people who need them.
 
 ## Sharing with People Who Have No Cluster Account
 
@@ -275,9 +280,9 @@ for one-off transfers.
 
 A **Globus Project Guest Collection** is the campus mechanism for sharing
 research data with named collaborators, at UC San Diego or elsewhere, and for
-publishing it openly. A PI requests one from Research IT with a short
-description of the project and its intended use. The PI is the collection's
-Access Manager and may delegate that role.
+publishing it openly. A principal investigator (PI) requests one from Research
+IT with a short description of the project and its intended use. The PI is the
+collection's Access Manager and may delegate that role.
 
 A collection shares a directory and everything below it. The directory may be
 shared with any of the following:
@@ -293,7 +298,7 @@ shared with any of the following:
 | Access levels | Read, or read and write. Write access includes delete. |
 | Public data | Anything shared publicly belongs in a directory named to indicate that it is public, with write access to it kept narrow. |
 | HTTPS links | Files can also be distributed over HTTPS, as links of the form `https://<collectionid>.data.globus.org/<path>` that can be embedded elsewhere. |
-| Allocation | Allocations run one year at a time, start at 500 GB, and can be expanded somewhat. They are reviewed for renewal, with priority to collections in active use. |
+| Allocation | Allocations run one year at a time and start at 500 GB. Research IT can increase an allocation on request. Allocations are reviewed for renewal, with priority to collections in active use. |
 | Ownership | A collection cannot change owner. When a project passes to a new PI, a new collection is created and permissions are reassigned. |
 
 ### One-Off Transfers with rdl-share
@@ -306,12 +311,13 @@ file types.
 
 ## Hosting and Data Classification Restrictions
 
-Datahub and PARASOL (formerly DSMLP) are not a hosting platform. They should not be used to run
-externally available services or applications except as required for coursework
-or projects. Sharing data is supported; running a public service is not.
+PARASOL (formerly DSMLP) and Datahub are not a hosting platform. Do not use them
+to run externally available services or applications, except as required for
+coursework or projects. Sharing data is supported; running a public service is
+not.
 
-Sharing data requires a classification decision before any technical step.
+Sharing data needs a classification decision before any technical step.
 Licensed data, protected data, and data under a data use agreement do not become
-shareable by being copied into a shared directory.
-[Restricted & Licensed Datasets](datasets.md#restricted--licensed-datasets)
-describes these categories.
+shareable by being copied into a shared directory. See
+[Restricted & Licensed Datasets](datasets.md#restricted--licensed-datasets) for
+these categories.

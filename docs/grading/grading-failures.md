@@ -48,7 +48,7 @@ The grader then re-collects the assignment in Formgrader.
 Do not ask students to copy cells the course provided. State in the assignment
 that adding cells is permitted and that duplicating the provided cells is not.
 
-See also: [Notebook Grading Workflow](notebook-grading-workflow.md)
+See [Notebook Grading Workflow](notebook-grading-workflow.md) for the workflow.
 
 ## Export Failures
 
@@ -93,14 +93,13 @@ rm -r <old_course_directory>
 
 ### Broken Grader Environment After a Package Install
 
-For an individual account, the standard fixes are clearing `.local` and running
-the manual resetter.
+For a person's own account, the standard fixes are clearing `.local` and running
+the manual resetter. See
 [Recovering a Broken Environment](../environments/customizing-your-environment.md#recovering-a-broken-environment)
-describes the first.
-["Spawn Failed"](../access/sign-in-and-session-problems.md#spawn-failed)
-describes the second. For
-the shared grader account, raise the problem in the course support ticket
-instead.
+for the first and
+["Spawn Failed"](../access/sign-in-and-session-problems.md#spawn-failed) for the
+second. For the shared grader account, report the problem in the course support
+ticket instead.
 
 > [!WARNING]
 > The shared grader account holds the course's nbgrader state. Clearing that
@@ -123,7 +122,7 @@ things with the student:
 - The assignment appears in the student's list of submitted assignments.
 - The student is looking at the same assignment that was collected.
 
-Repeat submissions are permitted. Only the most recent submission is available
+Repeat submissions are allowed. Only the most recent submission is available
 to course staff, including a late one.
 
 ### Manual Grading Before Autograding
@@ -135,9 +134,9 @@ no autograded cells.
 ### Assignment File Size Cap
 
 A default cap on assignment file size can keep large files from coming
-through. Raising the cap requires changing the nbgrader configuration in the
-course environment. Request the change from ITS rather than editing the
-configuration directly.
+through. Raising the cap needs a change to the nbgrader configuration in the
+course environment. Request the change from IT Services (ITS) rather than
+editing the configuration directly.
 
 ## Missing Formgrader Menu or Assignment List
 
@@ -145,9 +144,9 @@ A missing Formgrader menu has two causes. Check them in order of likelihood:
 
 1. The account. nbgrader works only from the shared course grader account,
    never from an instructor's or TA's own account.
-2. The interface. NBClassic does not carry the nbgrader extension.
+2. The interface. NBClassic does not carry the nbgrader extension. See
    [Interface Support for nbgrader](choosing-a-grading-tool.md#interface-support-for-nbgrader)
-   lists the interfaces that support grading.
+   for the interfaces that support grading.
 
 ## Unresponsive Distribution Links
 
@@ -159,7 +158,7 @@ again. The sign-in steps are in
 ## Duplicate Assignment Names
 
 An assignment name is rejected as a duplicate when it is not unique. nbgrader
-requires assignment names to be unique across every assignment the grader
+needs assignment names to be unique across every assignment the grader
 account has created, not only within one course.
 
 ## Opening a Support Ticket
@@ -167,8 +166,9 @@ account has created, not only within one course.
 Instructors and TAs open a ticket for any problem that touches the shared
 grader account, the course database, or a deadline. Incidents at a critical
 point in the term are handled with more urgency than routine requests. State
-the critical timing in the ticket. [Getting Help](../reference/getting-help.md)
-lists support contacts and response targets.
+the critical timing in the ticket. See
+[Getting Help](../reference/getting-help.md) for support contacts and response
+targets.
 
 Students contact the course instructor or TA first. The instructor or TA can
 reproduce the problem and escalate it to ITS with the course context attached.

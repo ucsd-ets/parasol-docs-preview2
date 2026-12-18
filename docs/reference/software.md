@@ -1,10 +1,10 @@
 # Software
 
-Find out how to run RStudio, MATLAB, and Stata on Datahub and PARASOL (formerly DSMLP), how
-licensed software gets installed, and which software you can install yourself.
-The standard images cover most courses and projects and receive priority
-support. See
-[Standard Images, Tags, and Pinning](../environments/standard-images.md).
+Find out how to run RStudio, MATLAB, and Stata on PARASOL (formerly DSMLP) and
+Datahub, how licensed software gets installed, and which software you can
+install yourself. The standard images cover most courses and projects and
+receive priority support. See [Standard Images, Tags, and
+Pinning](../environments/standard-images.md).
 
 ## R and RStudio
 
@@ -14,7 +14,7 @@ a function.
 
 ### Opening RStudio
 
-RStudio does not require a separate sign-in.
+RStudio does not need a separate sign-in.
 
 1. Start the course environment that includes RStudio.
 2. Wait for the JupyterLab launcher to load.
@@ -38,24 +38,22 @@ The library is stored in the home directory and counts against its quota. See
 ### RStudio and GPUs
 
 `rstudio-notebook` derives from `datascience-notebook`, the CPU image, rather
-than from `scipy-ml-notebook`, and is therefore not GPU-enabled. See
+than from `scipy-ml-notebook`, so it is not GPU-enabled. See
 [Standard Images](../environments/standard-images.md#standard-images).
-A course that needs both RStudio and a GPU requires a custom image or a second
-environment.
-
-See also: [Getting Help](getting-help.md)
+A course that needs both RStudio and a GPU needs a custom image or a second
+environment. See [Getting Help](getting-help.md) for how to ask.
 
 ## MATLAB, Octave & Other Complex Applications
 
-MATLAB can be used on the platform but is not a standard feature. The ITS scope
-of support classes MATLAB, as Jupyter kernels or as the Web UI, and GNU Octave
-among the capabilities in
+MATLAB can be used on the platform but is not a standard feature. IT Services
+(ITS) classifies MATLAB (as a Jupyter kernel or in its web UI) and GNU Octave as
+complex capabilities. See
 [Complex & Experimental Capabilities](#complex--experimental-capabilities).
 These capabilities are regularly used on the platform but fall outside the
 normal bounds of ITS support, and their use in a course is led by the instructor
 or the Technical Point of Contact (TPOC).
 
-### MATLAB from a Shell Script {#matlab-on-the-research-cluster}
+### MATLAB from a Shell Script
 
 Research IT documents running MATLAB from a small shell script that sets a
 license-file environment variable. The license covers course work and research
@@ -67,7 +65,7 @@ with `-batch` for a script.
 MATLAB runs inside a job and never on the login node, where running computation
 is prohibited. See
 [What the Login Node Is For](../access/the-login-node.md#what-the-login-node-is-for).
-Scripts are made executable with `chmod` before they are run.
+Make scripts executable with `chmod` before you run them.
 
 Research IT maintains the MATLAB release, the installation directory, and the
 license file. Confirm the current paths with Research IT at
@@ -76,26 +74,25 @@ around them.
 
 ## Stata
 
-Stata runs in the `scipy-ml` container for users with provisioned licensing.
-Research IT Services installs Stata into the member's home directory, and the
-member then runs it from inside a container as `~/stata-se`.
+Stata runs in the `scipy-ml` container for users who hold a license. Research IT
+installs Stata into your home directory, and you then run it from inside a
+container as `~/stata-se`.
 
-The platform does not provide Stata licenses, and a license is required before
-installation. A holder of a Stata license through a department or project
-arranges the installation by writing to
-[rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu).
+The platform does not provide Stata licenses, and a license is needed before
+installation. If you hold a Stata license through a department or project, write
+to [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu) to arrange the
+installation.
 
 ## Licensed Software
 
-Installing licensed software is permitted. Purchasing the license is the
-responsibility of the user or the user's sponsoring department. Research IT
-Services can assist with the installation. Some versions of some products are
+Installing licensed software is allowed. You or your sponsoring department must
+buy the license. Research IT can help with the installation. Some versions of some products are
 not compatible with a containerized cluster environment.
 
 Before purchasing a license, confirm the following with the relevant contact:
 
 - whether the product can run unprivileged in a container
-- whether its license permits that use
+- whether its license allows that use
 - whether a network license server is reachable from the cluster
 
 For research use, the contact is
@@ -124,38 +121,39 @@ cluster but outside normal support.
 
 The complex or experimental classification concerns support, not capability.
 These capabilities work, and courses use them. Incorporating one into a course
-requires the instructor or TPOC to become independently familiar with the
+needs the instructor or TPOC to become independently familiar with the
 underlying technology and then to serve as primary support for students' use of
 it. ITS gives technical guidance but, without an advance agreement, does not
-take on implementation or front-line support. The scope of support is published
-in
-[Complex Customizations & Experimental Features](../instructor-or-ta.md#complex-customizations--experimental-features).
+take on implementation or front-line support. See
+[Complex Customizations & Experimental Features](../instructor-or-ta.md#complex-customizations--experimental-features)
+for the published scope of support.
 
 ### Feasibility Consultation
 
 Book a 1:1 Consultation at least one full quarter before any planned use of one
-of these capabilities, to discuss feasibility.
+of these capabilities, to discuss feasibility. See
 [Support & Technical Consultation](../instructor-or-ta.md#support--technical-consultation)
-describes consultations.
+for consultations.
 
 ## Adding Software Without a Ticket
 
 ### Home Directory Installations
 
-A member can install anything that installs into the member's own home
-directory: Python packages into a virtual environment with its own Jupyter
-kernel, R packages into a personal library, and a custom kernel. The procedures
-are in
-[Customizing an Environment](../environments/customizing-your-environment.md).
+You can install anything that installs into your own home directory: Python
+packages into a virtual environment with its own Jupyter kernel, R packages
+into a personal library, and a custom kernel. See
+[Customizing an Environment](../environments/customizing-your-environment.md)
+for the procedures.
 
 ### Operating System Packages
 
-Software that installs into the operating system requires a custom image. A
+Software that installs into the operating system needs a custom image. A
 container has no `sudo` and no flag that grants it, and root is available at
 image build time instead, on a different machine. See
-[Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages).
+[Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages)
+for why, and
 [Building & Publishing a Custom Image](../environments/building-a-custom-image.md)
-covers building an image.
+for building an image.
 
 ### Package Lists
 

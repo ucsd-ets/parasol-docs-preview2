@@ -31,8 +31,8 @@ launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -B -- python train
 Interactive mode is the default.
 
 > [!WARNING]
-> An interactive pod is terminated when the connection to the login node drops,
-> including when a laptop goes to sleep, its lid is closed, or its wireless
+> An interactive pod stops when the connection to the login node drops,
+> including when your laptop goes to sleep, you close its lid, or its wireless
 > network drops.
 
 Run work that must survive a disconnection with `-b` or `-B`.
@@ -51,15 +51,15 @@ kubectl delete pod <username>-27068   # delete the pod
 
 Inside, a background pod behaves like an interactive launch, with one
 difference: exiting the pod does not stop processes started inside it. Leaving
-with `exit` or `CONTROL+D` leaves everything started in the pod running.
+with `exit` or `Ctrl+D` leaves everything started in the pod running.
 
 > [!WARNING]
 > A background pod holds its resources until it is deleted. It does not stop at
 > logout, and it does not stop when its work is finished.
 
-Delete pods that are no longer in use.
+Delete pods that are no longer in use. See
 [Checking On a Detached Job](watching-your-job.md#checking-on-a-detached-job)
-shows how to read a pod's status and output.
+for how to read a pod's status and output.
 
 Backgrounding does not exempt a job from idle culling. The test is whether the
 GPU is doing anything, not whether a session is attached. A background pod whose
@@ -118,7 +118,7 @@ no shell, and nothing to reconnect to. The command to run follows `--`:
 launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -B -- python ./train.py
 ```
 
-The launcher confirms submission and names the pod. The pod is then managed with
+The launcher confirms submission and names the pod. You then manage the pod with
 `kubectl`:
 
 ```bash
@@ -145,8 +145,7 @@ the file outlives the container:
 launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -B -- bash -c 'python ./train.py > out.txt 2>&1'
 ```
 
-[Checkpointing & Logging Long Runs](checkpointing.md) covers logging for long
-runs.
+See [Checkpointing & Logging Long Runs](checkpointing.md) for logging long runs.
 
 ### Running a Script Non-Interactively
 
@@ -169,22 +168,22 @@ pod (`-b`) with a shell inside it runs them all on one launch.
 
 ## Running Several Jobs at Once
 
-A member may run any number of shell, VS Code, and batch jobs at the same time,
-alongside a Datahub session. Nothing has to be stopped before another job is
-started, and launching from `dsmlp-login` while a browser session is open is not
-a conflict.
+You can run any number of shell, VS Code, and batch jobs at the same time,
+alongside a Datahub session. You do not have to stop anything before starting
+another job, and you can launch from `dsmlp-login` while a browser session is
+open.
 
-Datahub itself allows a member one running session, so switching to a different
-course environment in the browser requires stopping the running session. See
+Datahub itself allows you one running session, so switching to a different
+course environment in the browser means stopping the running session. See
 [Concurrent Datahub Sessions](../access/datahub-in-the-browser.md#concurrent-datahub-sessions).
 
 ### Aggregate Resource Limits
 
-Total CPU, memory, and GPU across everything a member has running must fit
-within the Kubernetes limits set on the member's namespace and, where GPUs are
-involved, within the reservation system's limits. A launch that would take the
-total past them is refused, whatever mix of sessions makes up that total.
-[Resource Tiers](launch-sh-reference.md#resource-tiers) lists the namespace
+Total CPU, memory, and GPU across everything you have running must fit within
+the Kubernetes limits set on your namespace and, where GPUs are involved, within
+the reservation system's limits. A launch that would take the total past them is
+refused, whatever mix of sessions makes up that total. See
+[Resource Tiers](launch-sh-reference.md#resource-tiers) for the namespace
 limits.
 
 When a launch is refused for this reason, stop a pod that is no longer in use
@@ -197,11 +196,12 @@ instead of filing a request:
 2. **Stop a pod**
    `kubectl delete pod <pod-id>` stops a pod.
 
-Every running pod holds its resources whether or not it is doing anything. A
-pod that holds a GPU draws Service Units for as long as it runs. See
-[On-Demand Lease Charges](../gpu-access/service-units-and-budgets.md#on-demand-lease-charges).
-
-See also: [Limits That Can Stop a Launch](../gpu-access/quotas-and-availability.md#limits-that-can-stop-a-launch)
+Every running pod holds its resources even when it is doing nothing. A pod that
+holds a GPU draws Service Units for as long as it runs. See
+[On-Demand Lease Charges](../gpu-access/service-units-and-budgets.md#on-demand-lease-charges)
+for the charge and
+[Limits That Can Stop a Launch](../gpu-access/quotas-and-availability.md#limits-that-can-stop-a-launch)
+for the other limits.
 
 ## The Runtime Limit
 
@@ -212,14 +212,11 @@ stops, whatever it was doing, and `kubectl get pods` reports `DeadlineExceeded`.
 |---|---|
 | Default runtime | 6 hours |
 | Maximum settable at launch | 12 hours |
-| Longer than 12 hours | By request to [parasol@ucsd.edu](mailto:parasol@ucsd.edu), stating the purpose. Research IT also takes requests for research work, at [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu) |
+| Longer than 12 hours | By request to [parasol@ucsd.edu](mailto:parasol@ucsd.edu), stating the purpose. See [Runs Longer Than 12 Hours](#runs-longer-than-12-hours) |
 
 The runtime limit also applies to a session running under a booking, however
 long the booking. See
 [Reservation Length and Session Runtime](../gpu-access/reservations.md#reservation-length-and-session-runtime).
-
-For research work, the same figures apply, and Research IT also takes extension
-requests, at [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu).
 
 The runtime limit is the same in every mode and does not depend on anyone being
 attached. `-b` and `-B` do not extend it. They change what the job is attached
@@ -227,17 +224,17 @@ to, not how long it may run.
 
 ### The `DeadlineExceeded` Status
 
-`DeadlineExceeded` means the container reached its runtime limit. It does not
-indicate a fault in the code. Anything written to a home directory survives, and
-anything held only in memory is lost.
-[Error Messages](../reference/error-messages.md) lists `DeadlineExceeded` and
+`DeadlineExceeded` means the container reached its runtime limit. It is not a
+fault in the code. Anything written to a home directory survives, and anything
+held only in memory is lost. See
+[Error Messages](../reference/error-messages.md) for `DeadlineExceeded` and
 other pod statuses.
 
 ### Raising the Runtime Limit
 
-The runtime is set by the environment variable `K8S_TIMEOUT_SECONDS`, in
-seconds, and is read at launch. To raise the limit to 12 hours, export the
-variable in the shell before launching:
+The environment variable `K8S_TIMEOUT_SECONDS` sets the runtime, in seconds, and
+is read at launch. To raise the limit to 12 hours, export the variable in the
+shell before launching:
 
 ```bash
 export K8S_TIMEOUT_SECONDS=$(( 3600 * 12 ))
@@ -253,7 +250,7 @@ launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -b
 A personal launch script can carry the setting. See
 [Copying & Editing a Launch Script](#copying--editing-a-launch-script).
 
-The runtime limit does not set what a GPU session is charged. The charge comes
+The runtime limit does not decide what a GPU session costs. The charge comes
 from the session's reservation, a booking or an on-demand lease. See
 [On-Demand Lease Charges](../gpu-access/service-units-and-budgets.md#on-demand-lease-charges).
 Stop the container when the work finishes early.
@@ -274,21 +271,21 @@ stops using its GPU is reclaimed, after a warning.
 
 Scheduled maintenance is separate from all three. The schedules are published
 under [Scheduled Maintenance](../reference/policy.md#scheduled-maintenance).
+Weekly maintenance usually does not affect running jobs. Quarterly maintenance
+ends all running jobs. Do not start a 12-hour run that would overlap a quarterly
+maintenance window. See
 [Maintenance Closures](../gpu-access/what-ends-a-session.md#maintenance-closures)
-describes the effect on sessions.
-Weekly maintenance generally leaves running jobs alone. Quarterly
-maintenance terminates all running jobs. Do not start a 12-hour run that would
-overlap a quarterly maintenance window.
+for the effect on sessions.
 
 ### Runs Longer Than 12 Hours
 
 Runs longer than 12 hours are arranged by request, not by a flag. Email
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu), stating what the job is and roughly
-how long it needs. Research IT also takes requests for research work, at
-[rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu).
+how long it needs. Research work has the same limits, and Research IT also takes
+requests for it, at [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu).
 
-A job that checkpoints can be restarted.
-[Checkpointing & Logging Long Runs](checkpointing.md) covers checkpointing.
+A job that checkpoints can be restarted. See
+[Checkpointing & Logging Long Runs](checkpointing.md) for checkpointing.
 
 A reservation holds GPU capacity for multi-day work, but does not lift the
 runtime limit. See
@@ -301,7 +298,7 @@ wrapper scripts work.
 
 A **wrapper script** is a short file that sets variables and then calls the
 launcher. `launch-scipy-ml.sh` and `launch-datascience.sh` each export several
-`K8S_*` variables and then `exec launch.sh`. Members can use the same mechanism:
+`K8S_*` variables and then `exec launch.sh`. You can use the same mechanism:
 
 *Set defaults with variables, then launch*
 ```bash
@@ -345,7 +342,7 @@ nano "$HOME/my-launch.sh"
 assignments followed by a call to `launch.sh`. Change the values, save the file,
 and run it.
 
-A minimal script can also be written from scratch:
+You can also write a minimal script from scratch:
 
 ```bash
 #!/bin/bash
@@ -366,9 +363,9 @@ containers and is visible from both the login node and inside the pod. Anything
 written elsewhere in the container does not survive it. See
 [Where Files Live](../workspaces-and-storage/your-files-and-quotas.md#where-files-live).
 
-A personal copy of a wrapper is not a supported interface. When ITS changes a
-wrapper, such as the image it points at or a default, a copy does not change
-with it. Re-copy the wrapper at the start of each term, particularly after an
-image update.
-
-See also: [Pinning a Workspace](../environments/standard-images.md#pinning-a-workspace)
+A personal copy of a wrapper is not a supported interface. When IT Services
+(ITS) changes a wrapper, such as the image it points at or a default, a copy does
+not change with it. Re-copy the wrapper at the start of each term, particularly
+after an image update. See
+[Pinning a Workspace](../environments/standard-images.md#pinning-a-workspace)
+for holding a course on one image version.

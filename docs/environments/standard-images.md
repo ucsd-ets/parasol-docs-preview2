@@ -1,14 +1,13 @@
 # Standard Images, Tags, and Pinning
 
-The standard images are the software environments IT Services maintains for
-Datahub and PARASOL (formerly DSMLP), and most courses and projects run on one of them. Find out
-which image a session runs, what it contains, and how a course can pin its
-workspace to one version of an image for a term.
+The standard images are the software environments IT Services (ITS) maintains
+for PARASOL (formerly DSMLP) and Datahub, and most courses and projects run on one
+of them. Find out which image a session runs, what it contains, and how a course
+can pin its workspace to one version of an image for a term.
 
 ## Standard Images
 
-The canonical list of the images IT Services (ITS) maintains, with their
-current tags, is the
+The canonical list of the images ITS maintains, with their current tags, is the
 [`ucsd-ets/datahub-docker-stack`](https://github.com/ucsd-ets/datahub-docker-stack)
 repository. Three standard images cover most courses and projects, receive
 priority support, and serve as the starting point for a custom image. See
@@ -20,21 +19,26 @@ priority support, and serve as the starting point for a custom image. See
 | `scipy-ml-notebook` | Everything in `datascience-notebook`, plus CUDA/GPU tooling, TensorFlow and PyTorch. | Yes |
 | `rstudio-notebook` | Everything in `datascience-notebook`, plus the RStudio development environment. | No |
 
+ITS also maintains `parasol-nvidia-dl`, a GPU image built on NVIDIA's CUDA Deep
+Learning container, in addition to the three standard images. See
+[The `parasol-nvidia-dl` Image](parasol-nvidia-dl.md).
+
 ### RStudio and GPU Support
 
 `rstudio-notebook` is not GPU-enabled. It extends the CPU image,
 `datascience-notebook`, not the machine-learning image, `scipy-ml-notebook`. A
 course that needs both RStudio and GPUs cannot meet that need by choosing
-`rstudio-notebook`. It requires a custom image or a second environment.
+`rstudio-notebook`. It needs a custom image or a second environment.
 Instructors of such a course contact ITS through
 [Getting Help](../reference/getting-help.md).
 
 ### Opening RStudio
 
-RStudio opens from the JupyterLab launcher and does not require a separate
-sign-in. The first RStudio session in a new account requires a personal package
-library before `install.packages()` works. The procedure is in
-[Installing R Packages](customizing-your-environment.md#installing-r-packages).
+RStudio opens from the JupyterLab launcher and does not need a separate
+sign-in. In a new account, your first RStudio session needs a personal package
+library before `install.packages()` works. See
+[Installing R Packages](customizing-your-environment.md#installing-r-packages)
+for the procedure.
 
 ## Image Inheritance
 
@@ -53,7 +57,7 @@ The reverse does not hold.
 `quay.io/jupyter/datascience-notebook` image, and is the base of the other two
 standard images. It is the smallest standard image, and the base to derive
 from when build time or image size matters. A custom image built on
-`scipy-ml-notebook` inherits the whole CUDA stack whether or not the course uses
+`scipy-ml-notebook` inherits the whole CUDA stack even if the course does not use
 it.
 
 ### Custom CUDA Images
@@ -61,10 +65,9 @@ it.
 `scipy-ml-notebook` already carries CUDA with a matching PyTorch and TensorFlow.
 A custom CUDA image is rarely needed. A custom CUDA stack must stay compatible
 with the driver on the node.
-[Building & Publishing a Custom Image](building-a-custom-image.md) covers custom
-image builds.
-[CUDA Versions](../gpu-access/gpu-hardware.md#cuda-versions) gives the CUDA
-versions PARASOL supports.
+See [Building & Publishing a Custom Image](building-a-custom-image.md) for custom
+image builds and [CUDA Versions](../gpu-access/gpu-hardware.md#cuda-versions) for
+the CUDA versions PARASOL supports.
 
 ## Image Names and Tags
 
@@ -104,18 +107,18 @@ The image a session runs depends on how the session is launched.
 ### Datahub Sessions
 
 On Datahub, the workspace determines the image. Its spawn menu offers one or
-more configurations, each an image together with CPU, RAM and GPU quantities,
-from which students and instructors choose. A course commonly offers a CPU-only
-environment for most of the term and a GPU environment for its project.
+more environments, each an image together with CPU, RAM and GPU quantities, and
+you choose one. A course commonly offers a CPU-only environment for most of the
+term and a GPU environment for its project. See
 [What a Workspace Is and What It Controls](../workspaces-and-storage/what-a-workspace-is.md)
-describes workspace settings.
+for workspace settings.
 
 ### Command-Line Sessions
 
 From the shell, the wrapper script determines the image unless `-i` overrides
 it. Bare `launch.sh` defaults to `ghcr.io/ucsd-ets/scipy-ml-notebook:stable`.
-[`launch.sh` Reference](../running-jobs/launch-sh-reference.md) describes
-wrapper scripts and flags.
+See [`launch.sh` Reference](../running-jobs/launch-sh-reference.md) for wrapper
+scripts and flags.
 
 ## Finding the Package List
 
@@ -131,42 +134,40 @@ published from the image repository:
   recorded.
 
 For a package or CUDA version that no published image carries, write to
-[parasol@ucsd.edu](mailto:parasol@ucsd.edu).
-[Customizing an Environment](customizing-your-environment.md) covers adding a
+[parasol@ucsd.edu](mailto:parasol@ucsd.edu). See
+[Customizing an Environment](customizing-your-environment.md) for adding a
 package that a standard image lacks.
 
 ### Obsolete GPU Inventory
 
-A `cuda.md` file in the `ucsd-ets/dsc200-notebook` repository publishes a table
-of GPU models, counts and node names dated Fall 2020. It is not current. Do not
-size work from it. GPUs are requested by class label. See
-[GPU Classes](../gpu-access/gpu-classes.md).
-[GPU Hardware & CUDA](../gpu-access/gpu-hardware.md) gives the specifications of
-the cards and slices that can back a class.
+A `cuda.md` file in the `ucsd-ets/dsc200-notebook` repository lists GPUs dated
+Fall 2020 and is not current. See
+[Obsolete GPU Inventory](../gpu-access/gpu-hardware.md#obsolete-gpu-inventory).
 
 ## Image Updates
 
-ITS generally updates the standard images ahead of Fall quarter, and again as
-needed during the academic year. New package versions are added, old ones are
+ITS builds the standard images. They receive minor updates each quarter and
+major changes each summer. New package versions are added, old ones are
 removed, and behavior occasionally changes with them. An assignment validated in
-week 2 against one version of a library can fail against the next.
+week 2 against one version of a library can fail against the next. Send feedback
+on the images to [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
 
 A workspace may pin its image so that an update does not move a class to
 different software partway through a term. Members stay on the build the
 course tested until a move is requested. A course that needs a fixed environment
 for the duration of a term requests a pinned tag rather than relying on
-`:stable`. See [Pinning a Workspace](#pinning-a-workspace).
+`:stable`. See [Pinning a Workspace](#pinning-a-workspace) for how, and
 [What a Workspace Is and What It Controls](../workspaces-and-storage/what-a-workspace-is.md)
-describes workspace settings.
+for workspace settings.
 
 ### Tag Behavior
 
 | Tag form | Behavior |
 |---|---|
 | `:stable` | Follows each update. Always the current build. |
-| A dated tag, e.g. `:2024.4-stable` | Fixed. That build, until a different one is named. |
-| A course image branch tag, e.g. `:wi24` | Rebuilt on every push to that branch. Not fixed. |
-| A course image git tag, e.g. `:fa24` | Fixed at the tagged commit. |
+| A dated tag, such as `:2024.4-stable` | Fixed. That build, until a different one is named. |
+| A course image branch tag, such as `:wi24` | Rebuilt on every push to that branch. Not fixed. |
+| A course image git tag, such as `:fa24` | Fixed at the tagged commit. |
 
 ### Course Image Branch Tags
 
@@ -174,27 +175,26 @@ describes workspace settings.
 > A branch tag does not pin an image. The next push overwrites the branch tag,
 > so an image set to `wi24` still changes whenever a commit is pushed to `wi24`.
 
-To freeze a course image build, create a git tag and ask that the course use it.
-[Course Images](building-a-custom-image.md#course-images) covers course image
+To freeze a course image build, create a git tag and ask that the course use it. See
+[Course Images](building-a-custom-image.md#course-images) for course image
 branches and tags.
 
 ## Pinning a Workspace
 
-Container tags are a system-side course setting, adjusted by ticket in the same
-way as resource limits and disk quotas. ITS staff make the change. Email to
-[parasol@ucsd.edu](mailto:parasol@ucsd.edu) opens a ticket. To pin a
-workspace:
+ITS pins a workspace's image on request, by ticket to
+[parasol@ucsd.edu](mailto:parasol@ucsd.edu), as it sets resource limits and disk
+quotas. To pin a workspace:
 
 1. Identify the workspace and the exact image and tag it should serve.
 2. Submit a ticket naming both, before instruction begins, during the setup
    window in which assignments are tested and validated.
 
-[Administrative Requests](../reference/getting-help.md#administrative-requests)
-describes the ticket process.
-[Instructors, TAs & Course Staff](../access/when-access-starts-and-ends.md#instructors-tas--course-staff)
-describes course setup timing.
 A pin applied after students have started is possible, but it changes their
-environment a second time.
+environment a second time. See
+[Administrative Requests](../reference/getting-help.md#administrative-requests)
+for the ticket process and
+[Instructors, TAs & Course Staff](../access/when-access-starts-and-ends.md#instructors-tas--course-staff)
+for course setup timing.
 
 ### Pinning from the Command Line
 
@@ -204,7 +204,7 @@ A command-line launch names the image directly, so a fixed tag pins that launch:
 launch.sh -W DSC40_FA26_001 -i ghcr.io/ucsd-ets/datascience-notebook:2024.4-stable
 ```
 
-This affects only that account's own launches. It does not change the image the
+This affects only your own launches. It does not change the image the
 workspace serves to anyone else, and it does not replace a course pin.
 
 ### Pin Duration and Security Updates
@@ -220,7 +220,7 @@ the image and is not fixed by a pin.
 
 ### Moving Off a Pin
 
-A move to a newer base image requires assignments to be re-validated against
+A move to a newer base image needs assignments to be re-validated against
 it. Assistance with maintenance following an image update is within
 the scope of a 1:1 Consultation. See
 [Support & Technical Consultation](../instructor-or-ta.md#support--technical-consultation).

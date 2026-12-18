@@ -1,18 +1,19 @@
 # What Ends a Session
 
-A session ends for one of five causes other than its own code: idle culling,
-the runtime limit, preemption, eviction, or maintenance. None of them is a
-crash, and none of them loses saved work.
+A session ends for one of six causes other than its own code: idle culling,
+Jupyter idle detection, the runtime limit, preemption, eviction, or maintenance.
+None of them is a crash, and none of them loses saved work.
 
 | Cause | Signal | Details |
 |---|---|---|
 | Idle culling | The GPU was unused for about 30 minutes | [What Counts as Idle](#what-counts-as-idle) |
+| Jupyter idle detection | A Jupyter session looked idle for at least 3 hours, which can happen after the tab closes even while code runs | [Browser Inactivity and Disconnection](#browser-inactivity-and-disconnection) |
 | Runtime limit | The pod reached 6 hours, or 12 hours where that was set at launch | [The Runtime Limit](../running-jobs/job-modes-and-limits.md#the-runtime-limit) |
 | Preemption | The session was past its runtime guarantee, and its GPU was needed | [Preemption](#preemption) |
 | Eviction | The reservation the session ran under was cancelled, or given to a teammate | [Eviction](#eviction) |
 | Maintenance | A node was drained, or the quarterly maintenance window opened | [Maintenance Closures](#maintenance-closures) |
 
-The end of a reservation window does not by itself stop a session; see
+The end of a reservation window does not by itself stop a session. See
 [End of a Reservation Window](#end-of-a-reservation-window).
 
 ## Idle Culling
@@ -22,14 +23,16 @@ using it.
 
 ### What Counts as Idle
 
-A session that holds a GPU, has no GPU memory in use, and uses essentially no
-CPU for about 30 minutes is shut down. When the cluster is quiet, the threshold
-is up to 6 hours instead. No session is culled in its first 45 minutes. A
+A session that holds a GPU, has no GPU memory in use, and uses almost no CPU for
+about 30 minutes is stopped by idle culling. When the cluster is quiet, the
+threshold is up to 6 hours instead. Idle culling never stops a session in its
+first 45 minutes. A
 session that has been working hard receives a grace period of up to an hour
 after the GPU goes quiet before the idle clock starts.
 
 Idle culling applies to every GPU class. CPU-only sessions are not culled by
-this mechanism.
+this mechanism. A separate check covers every Jupyter session; see
+[Browser Inactivity and Disconnection](#browser-inactivity-and-disconnection).
 
 A session is idle only when every condition in this table holds at once. If
 any one of them fails, the culler treats the session as busy.
@@ -60,9 +63,9 @@ job that does a burst of work every forty minutes is not culled between bursts.
 
 The 6-hour threshold is a property of the GPU class, not of the session. It
 applies when every node behind the GPU class is under 75% allocated on CPU,
-memory, and GPU at the same time. The same idle session can therefore be culled
-after 6 hours on a quiet evening and after 30 minutes in week 10. Do not plan
-work around the 6-hour threshold.
+memory, and GPU at the same time, so the same idle session can be culled after
+6 hours on a quiet evening and after 30 minutes in week 10. Do not plan work
+around the 6-hour threshold.
 
 ### Warnings & Pod Status
 
@@ -84,7 +87,7 @@ The cull deadline is a projection. It is recalculated on every pass, moves as
 conditions change, and is removed as soon as the session does GPU work again.
 
 > [!NOTE]
-> A missing annotation does not indicate a healthy session. It means the
+> A missing annotation does not mean the session is healthy. It means the
 > session is out of scope, has not yet been checked, or has already been culled.
 
 On a busy cluster, the `idle` status does not appear. With a 30-minute threshold
@@ -94,7 +97,7 @@ threshold applies.
 
 ### Effects of Idle Culling
 
-A cull is a deliberate stop, not a crash or a fault in the code. It requires no
+A cull is a deliberate stop, not a crash or a fault in the code. It needs no
 report and no fix.
 
 The container is deleted. The home directory, the `private/` area, and the
@@ -103,9 +106,11 @@ workspace's shared directories are not.
 Anything held only in the session's memory is lost, such as a notebook kernel's
 variables or a model trained for two hours and not saved. Checkpoint long runs.
 
-A culled session requires no cleanup before a relaunch.
-
-See also: [Where Files Live](../workspaces-and-storage/your-files-and-quotas.md#where-files-live), [Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md)
+A culled session needs no cleanup before a relaunch. See
+[Where Files Live](../workspaces-and-storage/your-files-and-quotas.md#where-files-live)
+for the directories that survive and
+[Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md) for saving
+long runs.
 
 ### Background and Batch Jobs
 
@@ -117,33 +122,42 @@ to it. The culler treats each of these as an idle session:
 - A `nohup`-ed script that is waiting on a download
 
 A job that is computing on the GPU is never culled, however long it runs and
-whether or not anyone is watching it. Backgrounding an active training run does
-not expose it to idle culling. A GPU session held open for later use is culled.
-
-See also: [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes)
+regardless of whether anyone is watching it. Backgrounding an active training
+run does not expose it to idle culling. A GPU session held open for later use is
+culled. See [Job Modes](../running-jobs/job-modes-and-limits.md#job-modes) for
+background and batch jobs.
 
 ### Inside a Booked Window
 
 A cull does not cancel the reservation straight away. The booked window stands,
-and a session may be launched into it again. If no session is running under the
+and you can launch a session into it again. If no session is running under the
 booking about 30 minutes after the cull, the rest of the booking is cancelled as
-a no-show and charged.
-
-See also: [Relaunching Inside a Booked Window](reservations.md#relaunching-inside-a-booked-window)
+a no-show and charged. See
+[Relaunching Inside a Booked Window](reservations.md#relaunching-inside-a-booked-window)
+for relaunching into the window.
 
 ### Browser Inactivity and Disconnection
 
+**Jupyter idle detection** is a second idle check, separate from idle culling.
+It applies to every Jupyter session, CPU-only or with a GPU. When the browser
+tab is closed, a session may be judged idle even while code is running. A
+session is stopped after it has looked idle for at least 3 hours.
+
 Some third-party course material gives Datahub an inactivity timeout of 20
-minutes, or of 30. Neither figure comes from ITS, and neither describes idle
-culling. Idle culling measures whether a GPU is in use, not whether a browser
-tab is active.
+minutes, or of 30. Neither figure comes from IT Services (ITS), and neither
+describes idle culling or Jupyter idle detection. Idle culling measures whether
+a GPU is in use, not whether a browser tab is active.
 
 > [!WARNING]
 > Logging out or closing a laptop does not stop a session: it keeps running,
 > holding its GPU and drawing on the budget, until it is stopped with
-> **File → Hub Control Panel → Stop My Server**.
+> **File → Hub Control Panel → Stop My Server**, or until idle culling or
+> Jupyter idle detection stops it.
 
-See also: [Stopping a Session](../access/datahub-in-the-browser.md#stopping-a-session), [On-Demand Lease Charges](service-units-and-budgets.md#on-demand-lease-charges)
+See [Stopping a Session](../access/datahub-in-the-browser.md#stopping-a-session)
+for stopping a browser session and
+[On-Demand Lease Charges](service-units-and-budgets.md#on-demand-lease-charges)
+for what a running session costs.
 
 ## End of a Reservation Window
 
@@ -158,8 +172,7 @@ session runs without it.
 
 ### The Countdown
 
-In the Fall 2026 standard images, JupyterLab shows the session's status in the
-status bar at the bottom of the window. While the session is inside its
+In the standard images, JupyterLab shows the session's status in the status bar at the bottom of the window. While the session is inside its
 guarantee, the indicator reads **Job protected** and counts down to the end of
 the guarantee. Its color follows the session's state:
 
@@ -179,19 +192,22 @@ from the command palette, opens a dialog with the full detail. A brief
 notification appears when the session is admitted, when it moves to a
 different reservation, and when it starts running past its guarantee. While the
 session is at risk, a notification with a **Details** link stays on screen. It
-closes, with an all-clear, when the warning is withdrawn.
-[Warning Timings](../running-jobs/checkpointing.md#warning-timings) lists how
-much notice a warning gives.
+closes, with an all-clear, when the warning is withdrawn. See
+[Warning Timings](../running-jobs/responding-to-the-termination-warning.md#warning-timings)
+for how much notice a warning gives.
 
 VS Code shows the same status in its own status bar, with the same
 notifications. Setup instructions for this display in VS Code and other remote
 editors are not yet published. For connecting VS Code itself, see
 [Remote Editor Setup](../access/remote-editor-setup.md).
 
-![The VS Code status bar reading Job protected 55:49, below a notification that says GPU resources reserved (medium) until 10:49 AM, from PARASOL Job Reservation/Resource Status, with a Details button.](../images/vscode-reservation-status.png)
+![The VS Code status bar reading Job protected 55:49, below a notification that
+says GPU resources reserved (medium) until 10:49 AM, from PARASOL Job
+Reservation/Resource Status, with a Details
+button.](../images/vscode-reservation-status.png)
 
 From the command line, `kubectl describe pod` shows the end of the guarantee in
-the pod's annotations; see
+the pod's annotations. See
 [Reservation Annotations](../running-jobs/kubernetes.md#reservation-annotations).
 
 A checkpoint written before the guarantee ends survives the end of the window.
@@ -211,9 +227,9 @@ records an `OverstayRelinked` event. Between the end of the guarantee and the
 opening of the later booking, the session is unprotected, and another member's
 booking that starts in that gap can stop it up to 15 minutes before that
 booking starts. [Extend](reservations.md#extend) is the reliable way to keep a
-running session guaranteed.
-
-See also: [Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md)
+running session guaranteed. See
+[Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md) for saving
+work before a session can be stopped.
 
 ### Overstay
 
@@ -232,8 +248,8 @@ under **Running Past Window**, with an **Extend** button. On the pod, the
 within about 5 minutes of the guarantee ending.
 
 [Extend](reservations.md#extend) brings an overstaying session back under a
-guarantee. A longer window arranged in advance is the alternative to overstay;
-see [Routes to More Time](reservations.md#routes-to-more-time).
+guarantee. A longer window arranged in advance is the alternative to overstay.
+See [Routes to More Time](reservations.md#routes-to-more-time).
 
 ## Preemption
 
@@ -263,16 +279,15 @@ Sessions are stopped until enough GPUs are free.
 A session that may be preempted is first marked with termination-warning
 annotations on its pod. The notice is usually about 15 minutes, and there is no
 minimum. The pod is then deleted in the ordinary way: `SIGTERM`, a grace period
-of 10 minutes for pods started by `launch.sh`, then a forced stop.
-[The Termination Warning](../running-jobs/checkpointing.md#the-termination-warning)
-describes reading and acting on the warning.
+of 10 minutes for pods started by `launch.sh`, then a forced stop. See
+[The Termination Warning](../running-jobs/responding-to-the-termination-warning.md#the-termination-warning)
+for reading and acting on the warning.
 
 Saved work survives preemption. Anything held only in memory does not.
 
 The session records the outcome as a `Preempted` event, written just before the
-pod is deleted.
-
-See also: [Reservation Events](../reference/reservation-events.md#preempted)
+pod is deleted. See
+[Reservation Events](../reference/reservation-events.md#preempted) for the event.
 
 ## Eviction
 
@@ -287,17 +302,18 @@ Before deleting a session for a cancellation, the reservation system moves it
 onto another open booking of the same member, where one matches and has room.
 A session moved that way keeps running and records a `ReservationRelinked`
 event instead. Both eviction events are type `Normal`, and the pod is gone by
-the time they can be read, so read them with `kubectl get events`.
-
-See also: [Reservation Events](../reference/reservation-events.md#events-when-a-pod-is-stopped)
+the time they can be read, so read them with `kubectl get events`. See
+[Reservation Events](../reference/reservation-events.md#events-when-a-pod-is-stopped)
+for the events when a pod is stopped.
 
 ## Maintenance Closures
 
-Two maintenance regimes apply: weekly maintenance and quarterly maintenance. The schedule for both is published under
-[Scheduled Maintenance](../reference/policy.md#scheduled-maintenance). Do not
-start a 12-hour run that would overlap an announced maintenance window.
+Two maintenance regimes apply: weekly maintenance and quarterly maintenance. See
+[Scheduled Maintenance](../reference/policy.md#scheduled-maintenance) for the
+schedule of both. Do not start a 12-hour run that would overlap an announced
+maintenance window.
 
-### Weekly Maintenance {#instructional-maintenance}
+### Weekly Maintenance
 
 Campus policy requires prompt patching of servers. The weekly maintenance window
 is reserved for that patching and is not a scheduled outage.
@@ -305,20 +321,19 @@ is reserved for that patching and is not a scheduled outage.
 Weekly maintenance applies to the whole cluster, for courses and research
 alike, but usually affects a subset of worker nodes at a time. Scheduling
 policy tries to place jobs on nodes that will not be touched, so running work is
-generally unaffected. During the window, the platform may operate at reduced
+usually unaffected. During the window, the platform may operate at reduced
 capacity, and, depending on the work being done, the whole cluster can be
-briefly inaccessible. A running job can still be terminated, because some
-updates require a node to be drained.
+briefly inaccessible. A running job can still be stopped, because some
+updates need a node to be drained.
 
-Patching is deferred where possible during 10th week and Finals week, unless a
-vulnerability requires immediate action. Critical updates occasionally require
-work outside the window. ITS notifies instructors and TAs of such work as far in
+Patching is deferred where possible during week 10 and finals week, unless a
+vulnerability needs immediate action. Critical updates occasionally need work
+outside the window. ITS notifies instructors and TAs of such work as far in
 advance as possible.
 
-### Quarterly Maintenance {#research-cluster-maintenance}
+### Quarterly Maintenance
 
-Quarterly maintenance terminates all running jobs, for courses and research
-alike. Jobs are not drained, migrated, or deferred to another node. A multi-day
+Quarterly maintenance ends every running job, for courses and research alike. Jobs are not drained, migrated, or deferred to another node. A multi-day
 training run started the day before is lost when the window opens, together
 with everything not written to disk.
 
@@ -334,21 +349,21 @@ questions about them.
 ### GPU Class Availability During Maintenance
 
 When nodes are taken out of service for planned work, the GPU classes they back
-have fewer GPUs, or none, for the duration. A class can therefore show nothing
+have fewer GPUs, or none, for the duration, so a class can show nothing
 available on particular dates even though no one has booked it. The reservation
 app shows the lower figure without a label. Bookings already made are not
 cancelled.
 
 A class that shows nothing available on a date may be fully booked or closed for
-maintenance. The two cases look identical to a user. While a class is short of
+maintenance. The two cases look identical in the app. While a class is short of
 nodes, a GPU session waiting for an on-demand lease records an
 `OnDemandAdmissionPaused` event.
 
 Where a class in regular use shows nothing available across a specific span of
 days and no notice has been sent, report it to
-[parasol@ucsd.edu](mailto:parasol@ucsd.edu) instead of assuming demand.
-
-See also: [When the Cluster Is Full](quotas-and-availability.md#when-the-cluster-is-full)
+[parasol@ucsd.edu](mailto:parasol@ucsd.edu) instead of assuming demand. See
+[When the Cluster Is Full](quotas-and-availability.md#when-the-cluster-is-full)
+for the other symptoms of a launch that cannot get a GPU.
 
 ### Jobs Ending Outside Any Window
 

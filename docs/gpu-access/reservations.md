@@ -1,6 +1,6 @@
 # Reservations
 
-From Fall 2026, every GPU session on PARASOL (formerly DSMLP) runs under a reservation: either a
+Every GPU session on PARASOL (formerly DSMLP) runs under a reservation: either a
 booking made ahead in the reservation app, or an on-demand lease that the
 reservation system creates when a session launches without one.
 
@@ -12,25 +12,24 @@ single sign-on. The sidebar lists these pages:
 
 | Page | Use |
 |---|---|
-| **Dashboard** | Reservations for today and tomorrow, the Service Unit (SU) budget, the GPU classes the member can book, and upcoming availability |
+| **Dashboard** | Reservations for today and tomorrow, the Service Unit (SU) budget, the GPU classes you can book, and upcoming availability |
 | **New Reservation** | Book a window |
 | **My Reservations** | List, cancel, extend, and adopt reservations |
 | **Rates** | The SU rate of every GPU class for each hour of the week |
 
-Workspace managers see further pages.
-[Managing a Group](../reference/managing-a-group.md) describes them.
-Members of a workspace in
-researcher mode also see **Group Reservations**; see
-[Researcher Mode](#researcher-mode).
+Workspace managers see further pages. If your workspace is in researcher mode,
+you also see **Group Reservations**. See
+[Managing a Group](../reference/managing-a-group.md) for the manager pages and
+[Researcher Mode](#researcher-mode) for researcher mode.
 
-Times in the app are Pacific time, wherever the viewer is. No time zone is shown
+Times in the app are Pacific time, wherever you are. No time zone is shown
 next to them. The booking wizard also uses Pacific time to decide which hours
-have passed. Two times on the manager pages follow the viewer's browser
+have passed. Two times on the manager pages follow your browser
 instead; see
 [Viewing the Group's Reservations](../reference/managing-a-group.md#viewing-the-groups-reservations).
 
-[Reservation App Sign-In](../access/sign-in-and-session-problems.md#reservation-app-sign-in)
-covers sign-in problems, including an expired session.
+See [Reservation App Sign-In](../access/sign-in-and-session-problems.md#reservation-app-sign-in)
+for sign-in problems, including an expired session.
 
 ## Reservation Types
 
@@ -41,15 +40,15 @@ covers sign-in problems, including an expired session.
 | Best-effort | Not enabled on PARASOL | None | None |
 
 A reservation guarantees access, not a running job. Nothing starts when a
-booked window opens. A notebook, a shell session, or a batch job is launched in
-the usual way and is admitted onto the booking. See
+booking's window opens. Launch a notebook, a shell session, or a batch job in
+the usual way, and it is admitted onto the booking. See
 [The Claim Window](#the-claim-window).
 
 ## Booking a Window
 
 1. Select **New Reservation**.
-2. On **Select Group**, choose the workspace. A member of only one bookable
-   workspace goes straight to the next step. A workspace marked
+2. On **Select Group**, choose the workspace. If you belong to only one
+   bookable workspace, you go straight to the next step. A workspace marked
    **On-demand only** cannot be booked.
 3. On **Select GPU Class**, choose the class. Each card shows the class's SU
    rate per GPU-hour and how many GPUs are free today and tomorrow.
@@ -64,11 +63,10 @@ the usual way and is admitted onto the booking. See
 ![The Select Date & Time step of the booking wizard. Hourly bars across two days show how many GPUs are free, with an amber strip under the off-peak hours. Three evening hours are selected, and the line below the timeline reads 6:00 PM to 9:00 PM, 3 hours, 1 GPU, 3 SU.](../images/reservation-wizard-date-time.png)
 
 **Next** checks the booking against every rule before the confirm step, and a
-refusal appears at the top of the page.
+refusal appears at the top of the page. The server checks again on **Confirm
+Reservation**, because capacity can change in between. See
 [Booking Refusals in the Reservation App](../reference/error-messages.md#booking-refusals-in-the-reservation-app)
-lists the refusal messages and their fixes.
-The server checks again on **Confirm Reservation**, because capacity can change
-in between.
+for the refusal messages and their fixes.
 
 ### Booking Rules
 
@@ -81,10 +79,10 @@ in between.
 | Changing a booking | Not possible before it starts: cancel it and book again. Once it has started, [Extend](#extend) replaces it with a new booking |
 | Back-to-back bookings | Allowed. A booking that starts when another ends, for the same class, number of GPUs, and workspace, extends a running session's guarantee through both. The two stay separate reservations. See [Back-to-Back Bookings](what-ends-a-session.md#back-to-back-bookings) |
 | Several bookings at once | Allowed, including overlapping ones, within the budget and the capacity available |
-| GPUs in use at once | 1 per account by default, however many are booked. Using overlapping bookings together, or a booking of more than 1 GPU, needs ITS to raise the account's limit first. See [Resource Tiers](../running-jobs/launch-sh-reference.md#resource-tiers) |
+| GPUs in use at once | 1 per account by default, however many are booked. Using overlapping bookings together, or a booking of more than 1 GPU, needs IT Services (ITS) to raise the account's limit first. See [Resource Tiers](../running-jobs/launch-sh-reference.md#resource-tiers) |
 
-A booking's SU cost is fixed when it is made. A booking stands once it is made,
-even if the workspace's quota is later reduced.
+A booking's SU cost is fixed when you make it. A booking stands once you make
+it, even if the workspace's quota is later reduced.
 
 ### Notes and Emails
 
@@ -92,22 +90,21 @@ Notes on a booking are visible to the workspace's instructors, TAs, and
 administrators, to teammates in [Team Mode](#team-mode), and to the whole
 workspace in [Researcher Mode](#researcher-mode).
 
-The **Email me reservation confirmation & reminders** checkbox is saved to the
-member's profile and applies to every reservation, not only the one being made.
-Reminder emails before a booking begin mid-quarter in Fall 2026. On-demand leases
-send no email.
+The **Email me reservation confirmation & reminders** checkbox is saved to your
+profile and applies to every reservation, not only the one you are making.
+On-demand leases send no email.
 
 ## The Booking Horizon
 
 In course and research workspaces alike, a booking must by default end within
-10 days of the moment it is made. The horizon is rolling: at 7 PM on a Monday,
+10 days of the moment you make it. The horizon is rolling: at 7 PM on a Monday,
 it reaches 7 PM ten days later. A booking needs no more notice than the
 earliest start in [Booking Rules](#booking-rules). The wizard shows the
 bookable range above the timeline, for example
 `Bookable Wed, Sep 23, 2026 – Sat, Oct 3, 2026 7:00 PM`. Workspace managers are
-not bound by the horizon when they book.
-
-See also: [Borrowing Beyond Quota](quotas-and-availability.md#borrowing-beyond-quota)
+not bound by the horizon when they book. See
+[Borrowing Beyond Quota](quotas-and-availability.md#borrowing-beyond-quota) for
+borrowing idle capacity beyond a quota.
 
 ## Reservation Length Caps
 
@@ -126,9 +123,9 @@ and a research workspace's at the researcher's.
 
 The wizard selects at most 48 hours for everyone. A longer booking, where the
 workspace allows one, is made on the **Group Reservations** page, which
-workspace managers and researcher-mode members can use.
-
-See also: [What a Workspace Is and What It Controls](../workspaces-and-storage/what-a-workspace-is.md)
+workspace managers and researcher-mode members can use. See
+[What a Workspace Is and What It Controls](../workspaces-and-storage/what-a-workspace-is.md)
+for the workspace settings.
 
 ## Reservation Length and Session Runtime
 
@@ -139,7 +136,7 @@ A session, the pod a launch creates, runs for 6 hours by default and up to 12
 hours where that is set at launch. See
 [The Runtime Limit](../running-jobs/job-modes-and-limits.md#the-runtime-limit).
 The runtime limit applies to a session under a booking as it does to any other.
-For a workaround, write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
+To run longer, write to [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
 
 > [!WARNING]
 > When a session under an open booking stops at its runtime limit, start a new
@@ -152,13 +149,13 @@ again; a single uninterruptible process cannot. See
 [Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md).
 
 Idle culling applies to a session for its whole life, however long the
-reservation behind it, and a reserved GPU that stops being used is reclaimed
-like any other
-([What Counts as Idle](what-ends-a-session.md#what-counts-as-idle)).
+reservation behind it. It stops a reserved GPU session that is no longer using
+its GPU, like any other. See
+[What Counts as Idle](what-ends-a-session.md#what-counts-as-idle).
 
 ## Reservation Statuses
 
-**My Reservations** lists the member's own reservations and, in team mode, the
+**My Reservations** lists your own reservations and, in team mode, your
 teammates'. The **Status** filter has three settings:
 
 | Filter | Shows |
@@ -184,34 +181,52 @@ Select **Filter** to apply a change. The list is ordered oldest first.
 
 > [!WARNING]
 > Launching an eligible GPU session without a booking creates an on-demand
-> lease and charges the member's Service Unit budget as a booked window would;
-> there is no free exploratory launch. See
+> lease and charges your Service Unit budget as a booking would; there is no
+> free exploratory launch. See
 > [On-Demand Lease Charges](service-units-and-budgets.md#on-demand-lease-charges).
 
-A GPU session is given an on-demand lease when the member has no matching
+A GPU session is given an on-demand lease when you have no matching
 booking open, or opening within 30 minutes. Every GPU session that carries a
-class label qualifies. A session limited to a node with `-n`, or to a GPU model
+class label is given one. A session limited to a node with `-n`, or to a GPU model
 with `-v`, is given its lease only once a node it allows has a free GPU, and is
 not charged before then; see
 [Node Selection](../running-jobs/launch-sh-reference.md#node-selection). The
-lease covers the session's declared runtime plus 10 minutes. A session that
-declares no runtime is given 1 hour, so a session launched with the defaults
-holds a lease of 1 hour 10 minutes. The declared
+lease covers the session's declared runtime. A session that declares no runtime
+is given 1 hour; see [Declaring a Runtime](#declaring-a-runtime). The declared
 runtime is separate from the runtime limit in
 [Reservation Length and Session Runtime](#reservation-length-and-session-runtime),
 which stops the pod.
 
-For a longer guarantee, launch with the defaults and use **Extend** in the
-reservation app once the session is running. See [Extend](#extend).
+For a longer guarantee, declare a runtime at launch, or use **Extend** in the
+reservation app once the session is running. See
+[Declaring a Runtime](#declaring-a-runtime) and [Extend](#extend).
 
 A lease ends when its session ends: stopping the session cancels the lease, and
 the charge is for the time used. See
 [On-Demand Lease Charges](service-units-and-budgets.md#on-demand-lease-charges).
 
+### Declaring a Runtime
+
+A command-line launch can declare a runtime other than the default 1 hour, so
+that its lease starts longer. Add `-A galends/minimum-runtime-seconds=<seconds>`
+to the `launch.sh` command line, where `<seconds>` is a whole number of seconds
+greater than zero:
+
+```bash
+launch-scipy-ml.sh -W DSC40_FA26_001 -g 1 -l gpu-class=medium -A galends/minimum-runtime-seconds=7200
+```
+
+That launch declares 2 hours. Declare no more than the work needs: unused time
+after a lease's first 2 hours is charged. See
+[On-Demand Lease Charges](service-units-and-budgets.md#on-demand-lease-charges).
+This is a temporary measure for command-line users. The declared runtime does not
+change the runtime limit, and to lengthen a session that is already running, use
+[Extend](#extend).
+
 ### The Default Workspace
 
 A lease is charged to the workspace that the pod's `dsmlp/course` label names.
-`launch.sh -W <workspace>` sets that label. A session whose pod names no course,
+`launch.sh -W <workspace>` sets that label. A session whose pod names no workspace,
 such as a command-line launch without `-W`, is charged to `ORG_ON_DEMAND`, a
 workspace that every user is enrolled in automatically.
 
@@ -241,14 +256,14 @@ and [Reservation Events](../reference/reservation-events.md).
 
 | Situation | Route |
 |---|---|
-| A GPU is needed at a set time, such as Thursday evening | Book a window |
+| You need a GPU at a set time, such as Thursday evening | Book a window |
 | A short experiment, now, at 11am | Launch without a booking. Daytime capacity is generally idle |
 | A run of several hours | Book a window within [Reservation Length Caps](#reservation-length-caps), or launch and then [Extend](#extend) |
 | Work whose answer is not needed today, done cheaply | Run it off-peak; see [Peak & Off-Peak Hours](service-units-and-budgets.md#peak--off-peak-hours) |
 
 ## The Claim Window
 
-A booked window must be claimed within 15 minutes of its start. A booking is
+A booking must be claimed within 15 minutes of its start. A booking is
 claimed when a matching session is waiting for it or running under it. There is
 no confirmation step and no control that selects a booking: the reservation
 system matches a session to a booking by itself.
@@ -268,7 +283,7 @@ not govern how far ahead a booking may be made.
 
 A session claims a booking when all of these hold:
 
-- The pod runs in the member's own namespace, as every launch does.
+- The pod runs in your own namespace, as every launch does.
 - Its `gpu-class` label is the class booked.
 - Its `dsmlp/course` label names the workspace the booking was made under.
   `launch.sh -W <workspace>` sets the label.
@@ -279,7 +294,7 @@ Two bookings are never combined for one pod.
 
 A session that does not match does not claim the booking. It is given an
 on-demand lease, charged separately, and the booking is cancelled as a no-show
-if nothing else claims it. A pod that names no course, such as one launched
+if nothing else claims it. A pod that names no workspace, such as one launched
 without `-W`, is treated as belonging to `ORG_ON_DEMAND`, so it never claims a
 course booking. `kubectl describe pod` lists a pod's labels.
 
@@ -301,20 +316,19 @@ booking that will not be used.
 
 ## Planning a Long Window
 
-Book the GPU class the work needs rather than the largest one available.
-[GPU Classes](gpu-classes.md) covers class selection.
-[Service Units & Budgets](service-units-and-budgets.md) covers booking costs.
+Book the GPU class the work needs rather than the largest one available. See
+[GPU Classes](gpu-classes.md) for class selection and
+[Service Units & Budgets](service-units-and-budgets.md) for booking costs.
 
-Unused time can be released by cancelling the rest of the booking. Releasing it
-is not always free: the charge depends on how much of the booking was used and
-how much remains. See
+Cancel the rest of a booking to release unused time. Releasing it is not always
+free: the charge depends on how much of the booking was used and how much
+remains. See
 [The Cancellation Penalty](service-units-and-budgets.md#the-cancellation-penalty).
 
 ## Continue, Extend & Adopt
 
-**Extend** is the reservation app's name for the operation the reservation
-system's interface calls "continue". The two names mean one operation. **Adopt**
-belongs to team mode.
+**Extend** is the reservation app's name for the operation that refusal messages
+call "continue". **Adopt** belongs to team mode.
 
 ### Extend
 
@@ -351,14 +365,16 @@ to add under **Extend by**, and select **Extend**.
 ### Adopt
 
 In team mode, a teammate's booking that has not ended shows **Adopt** on
-**My Reservations**. Adopting it transfers the booking to the adopter, and it
-then runs under the adopter's namespace. Adopting a booking that is in progress
-deletes the teammate's running pod, which records a `ReservationReassigned`
-event.
+**My Reservations**. Adopting it transfers the booking to you, and it then runs
+under your namespace.
+
+> [!WARNING]
+> Adopting a booking that is in progress deletes the teammate's running pod,
+> which records a `ReservationReassigned` event.
 
 ## Routes to More Time
 
-Book the full time the work requires at the outset, within the workspace length
+Book the full time the work needs at the outset, within the workspace length
 cap, or [Extend](#extend) a running job. A run that checkpoints can resume from
 disk after a window ends. See
 [Checkpointing & Logging Long Runs](../running-jobs/checkpointing.md).
@@ -399,17 +415,17 @@ A workspace can run in team mode. Teams come from the course roster.
   Dashboard, and can cancel them and [Adopt](#adopt) them.
 - A teammate cannot Extend another member's job.
 - A penalty from a teammate's cancellation cannot be waived at the time of the
-  cancellation. A workspace manager can waive it afterwards; see
+  cancellation. In a for-credit course with a TA, the instructor or TA can waive
+  it afterwards; see
   [Having a Charge Waived](service-units-and-budgets.md#having-a-charge-waived).
 
 ### Team Data and the `-G` Flag
 
 The `launch.sh -G` flag controls which team data is visible, not reservations.
 `-G list` prints the teams an account belongs to, and `-G <teamid>` launches
-with that team's data visible under `teams/`. No connection between this flag
-and team mode in the reservation system is documented.
+with that team's data visible under `teams/`. See
 [Sections, Teams and Group Data](../workspaces-and-storage/what-a-workspace-is.md#sections-teams-and-group-data)
-describes team data.
+for team data.
 
 > [!NOTE]
 > `-g` is the GPU count and `-G` is the group flag: `-g 1` asks for one GPU,
@@ -418,14 +434,14 @@ describes team data.
 
 ## Researcher Mode
 
-In a workspace in researcher mode, every member can see every reservation in the
-workspace, with usernames and notes, on the **Group Reservations** page. A member
-can book for themselves past 48 hours with that page's **New Reservation** form,
-up to the workspace length cap. A member cannot cancel or change another
-member's reservation. Every other rule still applies: the budget, the booking
+In a workspace in researcher mode, you can see every reservation in the
+workspace, with usernames and notes, on the **Group Reservations** page. You can
+book for yourself past 48 hours with that page's **New Reservation** form, up to
+the workspace length cap. You cannot cancel or change another member's
+reservation. Every other rule still applies: the budget, the booking
 horizon, the workspace's active dates, the length cap, and the GPU limits.
 
-## What Governs How Much Is Held
+## Quotas and Budgets
 
 A workspace has a quota per GPU class, the most of that class the whole
 workspace may hold at once
@@ -435,5 +451,5 @@ each member has a Service Unit budget that meters the member's own share
 
 A workspace quota is not a hard ceiling; the conditions for exceeding it are in
 [Borrowing Beyond Quota](quotas-and-availability.md#borrowing-beyond-quota).
-Availability can also read zero while a workspace still has headroom under its
-quota. See [Cohorts](quotas-and-availability.md#cohorts).
+The reservation app can also show no availability while a workspace is still
+under its quota. See [Cohorts](quotas-and-availability.md#cohorts).

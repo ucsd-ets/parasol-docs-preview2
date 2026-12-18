@@ -1,18 +1,18 @@
-# Teaching with Datahub and PARASOL {#teaching-with-datahub-and-dsmlp}
+# Teaching with PARASOL and Datahub
 
-This page is for instructors and TAs teaching a course on Datahub and PARASOL (formerly DSMLP).
-Most course tasks need only a browser; course-specific customization needs a
-shell.
+This page is for instructors and TAs teaching a course on PARASOL (formerly
+DSMLP) and Datahub. Most course tasks need only a browser. Course-specific
+customization needs a shell.
 
 ## Course Timeline
 
 ### Requesting a Course
 
-Request Datahub and PARASOL access for a course through the
+Request PARASOL and Datahub access for a course through the
 [Specialized Instructional Computing Course Request](https://support.ucsd.edu/its?id=sc_cat_item_guide&sys_id=dc1afcd51b152910484f968f034bcb8b&sysparm_category=90e152651b19a910484f968f034bcbf0)
 form. Instructors, TAs, and departmental staff can submit it. Submission opens
-in the 2nd week of the previous term. For Summer and Fall classes, submission
-opens in the 2nd week of Spring.
+in week 2 of the previous term. For Summer and Fall classes, submission opens in
+week 2 of Spring.
 
 The request is due 4 weeks before the start of instruction. Where the course
 needs a Technical Point of Contact (TPOC), name one in the request. See
@@ -20,11 +20,11 @@ needs a Technical Point of Contact (TPOC), name one in the request. See
 lower priority and is reviewed as time permits. Setup time and the date your
 students get access depend on the complexity of the course and on the overall
 request load. After a late request, your students may not get access until as
-late as 4th week.
+late as week 4.
 
 ### Course Setup and Instructor Access
 
-Course setup and instructor access open 4-5 weeks before the start of
+Course setup and instructor access open 4 to 5 weeks before the start of
 instruction. You can request earlier setup. During this period, you and the
 other course staff test features, validate assignments, and make
 customizations. 1:1 Consultation for customization is limited in the final
@@ -32,14 +32,14 @@ weeks of each term. See [1:1 Consultation](#11-consultation).
 
 ### Student Access
 
-Student access follows TSS course rosters. TSS is the system formerly called
-TritonLink.
-[Students Enrolled in a Course](access/when-access-starts-and-ends.md#students-enrolled-in-a-course)
-gives when rosters load and when add and drop changes take effect. Auditors and
-observers are not on the roster, and their access is
+Student access follows course rosters in the Triton Student System (TSS,
+formerly TritonLink). Auditors and observers are not on the roster, and their
+access is
 [managed through Canvas](https://support.ucsd.edu/services?id=kb_article_view&sysparm_article=KB0032124).
 [Concurrent Enrollment](https://extendedstudies.ucsd.edu/student-resources/registration-policies-and-procedures/concurrent-enrollment)
-students get access through Extended Studies staff.
+students get access through Extended Studies staff. See
+[Students Enrolled in a Course](access/when-access-starts-and-ends.md#students-enrolled-in-a-course)
+for when rosters load and when add and drop changes take effect.
 
 ### Access After the Term
 
@@ -54,8 +54,9 @@ or hand-off, or similar circumstances. See
 Course environments are purged one quarter after account deactivation, that is,
 two quarters after the course, excluding Summer. The purge skips two things:
 individual accounts extended on request, and instructor and course-wide files
-archived on request. Ask ITS to archive files, to revive a previously archived
-class environment, or to make an archive available for download. See
+archived on request. Ask IT Services (ITS) to archive files, to revive a
+previously archived class environment, or to make an archive available for
+download. See
 [Archiving on Request](access/when-access-starts-and-ends.md#archiving-on-request).
 
 ### Independent Study and Research
@@ -72,19 +73,19 @@ connects faculty, staff, and student researchers with compute platforms.
 Datahub offers a set of curated software environments that are sufficient for
 many courses and use cases. These environments, with the session resources,
 course file distribution, grading tools, and individual customization support
-that accompany them, are the **standard features**. IT Services gives priority
-support for questions, configuration help, malfunctions, and errors in the
-standard features.
-[Support & Technical Consultation](#support--technical-consultation) lists the
+that accompany them, are the **standard features**. ITS gives priority support
+for questions, configuration help, malfunctions, and errors in the standard
+features. See
+[Support & Technical Consultation](#support--technical-consultation) for the
 routes.
 
 ### Standard Software Images
 
 You and your students can use the standard software images through web-based
-Jupyter notebooks and from the command line.
-[Standard Images](environments/standard-images.md#standard-images) describes
-them. The `rstudio-notebook` image derives from `datascience-notebook` and is
-not GPU-enabled.
+Jupyter notebooks and from the command line. The `rstudio-notebook` image
+derives from `datascience-notebook` and is not GPU-enabled. See
+[Standard Images](environments/standard-images.md#standard-images) for the
+images.
 
 ### Session Resources
 
@@ -95,18 +96,18 @@ size, demand, and capacity. See
 
 ### Course Files and Storage
 
-Course-specific file and dataset distribution is available.
+Course-specific file and dataset distribution is available. Tell ITS when
+assignments generate significant output for each student. See
 [Asking for a Dataset to Be Staged](workspaces-and-storage/datasets.md#asking-for-a-dataset-to-be-staged)
-gives the size limits.
+for the size limits,
 [Workspace and Personal Quotas](workspaces-and-storage/your-files-and-quotas.md#workspace-and-personal-quotas)
-gives the storage each student gets, and
-[Workspaces & Storage](workspaces-and-storage/README.md) covers course storage
-in general. Tell ITS when assignments generate significant output for each
-student.
+for the storage each student gets, and
+[Workspaces & Storage](workspaces-and-storage/README.md) for course storage in
+general.
 
 ### Grading Tools
 
-[Grading](grading/README.md) covers the tools for distributing, collecting, and
+See [Grading](grading/README.md) for the tools for distributing, collecting, and
 grading assignments, including roster integration with Canvas.
 
 > [!NOTE]
@@ -125,13 +126,12 @@ get limited support. See
 The instructor can supplement the standard software images to meet the needs
 of a course: add language modules (for example, Python or R libraries), add
 system-level packages (compilers, utilities, and similar), or make more
-extensive modifications.
+extensive modifications. See
 [Building & Publishing a Custom Image](environments/building-a-custom-image.md)
-gives the procedure.
+for the procedure.
 
-Highly complex use cases, such as clustered services like Spark or Postgres,
-or software not derived from the standard images, are in regular use on
-Datahub and PARASOL. They need substantially more time and
+Courses do run complex cases on PARASOL: Spark and Postgres clusters, and images
+not derived from the standard ones. They need substantially more time and
 expertise from the instructor or TPOC than ordinary customizations. See
 [Complex Customizations & Experimental Features](#complex-customizations--experimental-features).
 
@@ -145,7 +145,7 @@ features. ITS technical staff support customization through
 The instructor or TPOC needs basic familiarity with Unix commands such as
 `ssh`, `mkdir`, and `chmod`, and proficiency with the intended core platform
 (for example, Python or R) in a desktop Mac or PC setting. ITS gives guidance
-and basic training on the Datahub and PARASOL environment and on system-specific
+and basic training on the PARASOL and Datahub environment and on system-specific
 procedures.
 
 ### Pinning an Image
@@ -156,15 +156,15 @@ update partway through a project does not move your students. See
 
 ## Support & Technical Consultation
 
-IT Services gives priority support for standard features and functionality
-through the [Datahub & PARASOL Documentation](README.md), the IT Service Desk,
-and 1:1 Consultation. Send questions and feedback about Datahub and PARASOL to
+ITS gives priority support for standard features and functionality through the
+[PARASOL & Datahub Documentation](README.md), the ITS Service Desk, and 1:1
+Consultation. Send questions and feedback about PARASOL and Datahub to
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu).
 
 ### IT Service Desk
 
-Contact the [IT Service Desk](https://support.ucsd.edu/) by phone, web, or
-email for the following.
+Contact the [Service Desk](https://support.ucsd.edu/) by phone, web, or email
+for the following.
 
 | Category | Examples |
 |---|---|
@@ -173,13 +173,13 @@ email for the following.
 
 Effort is prioritized by the number of courses and students affected and by
 the overall impact on instruction. Say in the ticket when an issue affects a
-whole class or falls on an exam. Students route functionality concerns through
-you. Take in-depth questions to [1:1 Consultation](#11-consultation).
+whole class or falls on an exam. Students bring problems with course features
+to you first. Take in-depth questions to [1:1 Consultation](#11-consultation).
 
-[Response Targets](reference/getting-help.md#response-targets) gives the
-response targets, including the incident tier for instructors. You can
-escalate urgent problems that arise outside business hours through the Service
-Desk, where response is best effort, with instruction first.
+You can escalate urgent problems that arise outside business hours through the
+Service Desk, where response is best effort and instruction comes first. See
+[Response Targets](reference/getting-help.md#response-targets) for the response
+targets, including the incident tier for instructors.
 
 ### 1:1 Consultation
 
@@ -206,7 +206,7 @@ Consultation per term. Availability is reduced in the final weeks of each term.
 
 ## Complex Customizations & Experimental Features
 
-The compute clusters underlying Datahub and PARASOL can host complex or novel
+The compute clusters underlying PARASOL and Datahub can host complex or novel
 customizations that fall outside the normal bounds of ITS support. A
 customization falls outside those bounds when, for example, installing or
 integrating it may exercise untested or seldom-used features of Kubernetes,
@@ -242,9 +242,9 @@ ProxyCommand. See [Remote Editor Setup](access/remote-editor-setup.md).
 
 ## GPU Access for a Course
 
-From Fall 2026, a reservation system manages GPU access. See
-[GPU Access](gpu-access/README.md). Its web app is at
-[reserve.dsmlp.ucsd.edu](https://reserve.dsmlp.ucsd.edu/).
+A reservation system manages GPU access. Its web app is at
+[reserve.dsmlp.ucsd.edu](https://reserve.dsmlp.ucsd.edu/). See
+[GPU Access](gpu-access/README.md) for how GPU access works.
 
 ### Quotas and Service Unit Budgets
 
@@ -263,25 +263,26 @@ deadline and revert afterward. See
 [Date-Based Quota Changes](gpu-access/quotas-and-availability.md#date-based-quota-changes).
 The quarterly survey asks you about assignment scope, GPU sizes, and
 deadlines. Your responses allow a course's quota to rise in advance, for
-example for week 9. Report assignment deadlines in the survey.
-[Workloads by GPU Class](gpu-access/workloads-by-gpu-class.md) gives examples
-of course work at each GPU size.
+example for week 9. Report assignment deadlines in the survey. See
+[Workloads by GPU Class](gpu-access/workloads-by-gpu-class.md) for examples of
+course work at each GPU size.
 
 ### Course Calendar
 
 As a workspace manager, you see every reservation in the course on the
 reservation app's **Group Reservations** page. You can book on a student's
-behalf, cancel a student's booking, and waive penalties. See
+behalf, cancel a student's booking, and, in a for-credit course with a TA, waive
+penalties. See
 [Managing a Group](reference/managing-a-group.md). In a course whose roster is
 loaded automatically, the instructor, TAs, and graders are all workspace
 managers.
 
 ### Assisting a Student at the Service Unit Limit
 
-Request a budget change by ticket to
-[parasol@ucsd.edu](mailto:parasol@ucsd.edu). The change itself is an
-administrative action. Students normally book their own windows. The other
-route is to book on the student's behalf. Your booking goes through even when
+A student who has run out of Service Units has two routes. Request a budget
+increase by ticket to [parasol@ucsd.edu](mailto:parasol@ucsd.edu); cluster
+administrators make the change. Or book a window on the student's behalf,
+which students normally do for themselves. Your booking goes through even when
 the student's budget is spent, though not past the group pool or the workspace
 length cap.
 
@@ -296,9 +297,9 @@ See [Service Units & Budgets](gpu-access/service-units-and-budgets.md) and
 
 ### Waiving a Cancellation Charge
 
-A student who misses a booked window is assessed a cancellation charge. You
-can waive the charge where warranted, on the **Group Reservations** page, when
-cancelling or afterwards. See
+A student who misses a booking is assessed a cancellation charge. In a
+for-credit course with a TA, you can waive the charge where warranted, on the
+**Group Reservations** page, when cancelling or afterwards. See
 [Having a Charge Waived](gpu-access/service-units-and-budgets.md#having-a-charge-waived).
 
 ### Manager Reports
@@ -311,47 +312,39 @@ course alone.
 
 ### Reservation Events
 
-The reservation system reports on each student's GPU session with Kubernetes
-events. Datahub shows them while a session starts, and `kubectl describe pod`
-shows them from the command line. A student's question often quotes one.
-[Reservation Events](reference/reservation-events.md) defines each one:
-
-- While a session waits: `WaitingForReservation`, `ReservationFull`,
-  `ReservationTooSmall`, `OnDemandLeaseDenied`, `OnDemandLeaseRejected`,
-  `OnDemandAdmissionPaused`, `UnknownGpuClass`, `NoReservation`,
-  `NoGpuRequest`, `AnnotationIgnored`, `NoMatchingNode`, `WaitingForNode`.
-- When it is admitted: `RuntimeGuaranteed`, `ReservationRelinked`,
-  `OverstayRelinked`, `BestEffortAdmitted`.
-- When it is stopped: `Preempted`, `ReservationCancelled`,
-  `ReservationReassigned`.
+The reservation system explains why a student's GPU session is waiting or was
+stopped in events on the pod. Datahub shows them while a session starts, and a
+student's question often quotes one. See
+[Reservation Events](reference/reservation-events.md) for each one.
 
 ### Advising Students
 
 Two conditions account for most of the student questions that reach you.
-Launching a GPU session draws on the student's budget, even if no calendar is
-opened. See
+Launching a GPU session draws on the student's budget, even if the student never
+opens the reservation app. See
 [On-Demand Lease Charges](gpu-access/service-units-and-budgets.md#on-demand-lease-charges).
-A GPU session that stops using its GPU is reclaimed. See
+Idle culling stops a GPU session that is no longer using its GPU. See
 [What Counts as Idle](gpu-access/what-ends-a-session.md#what-counts-as-idle).
-For students, [Using Datahub in a Course](student-in-a-course.md) covers both
-for browser users, and
-[Working from the Command Line](working-from-the-command-line.md) covers them
-for work that requires a terminal.
+For students, see [Using Datahub in a Course](student-in-a-course.md) for both
+in the browser and
+[Working from the Command Line](working-from-the-command-line.md) for work that
+needs a terminal.
 
 ## Maintenance and Policy
 
 Under the
 [University of California classification levels](https://security.ucop.edu/policies/institutional-information-and-it-resource-classification.html),
 highly sensitive P4 data, such as clinical records or export-controlled
-information, is prohibited on Datahub and PARASOL. Legally or contractually
+information, is prohibited on PARASOL and Datahub. Legally or contractually
 protected P3 data may be permitted after review. See
 [Data Classification](reference/policy.md#data-classification).
 
 Datahub may be unavailable during scheduled maintenance for time-sensitive
-updates or security patches. Quarterly maintenance ends every running job.
-[Scheduled Maintenance](reference/policy.md#scheduled-maintenance) gives the
+updates or security patches. Quarterly maintenance ends every running job. See
+[Scheduled Maintenance](reference/policy.md#scheduled-maintenance) for the
 schedule.
 
-[Policy](reference/policy.md) gives the other conditions of use, covering shared
-compute resources, availability and reliability, and appropriate use. It also
-covers [Self-Supporting Programs](reference/policy.md#self-supporting-programs).
+See [Policy](reference/policy.md) for the other conditions of use, covering
+shared compute resources, availability and reliability, and appropriate use, and
+[Self-Supporting Programs](reference/policy.md#self-supporting-programs) for
+self-supporting programs.

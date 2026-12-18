@@ -18,7 +18,7 @@ Each Datahub course is issued one shared nbgrader TA grader account, and its
 credentials go to the instructor before instruction begins. nbgrader works only
 from that account. An instructor's or TA's own account cannot use it.
 
-To open Formgrader:
+To open Formgrader, nbgrader's grading interface:
 
 1. **Sign in as the grader account**
    Sign in to [datahub.ucsd.edu](https://datahub.ucsd.edu) as the grader
@@ -27,14 +27,14 @@ To open Formgrader:
 3. **Open Formgrader**
    Open **Nbgrader → Formgrader**.
 
-[Interface Support for nbgrader](choosing-a-grading-tool.md#interface-support-for-nbgrader)
-lists the interfaces that support nbgrader.
+See [Interface Support for nbgrader](choosing-a-grading-tool.md#interface-support-for-nbgrader)
+for the interfaces that support nbgrader.
 
 > [!WARNING]
 > **Do not reset the grader account by hand**
 > The grader account is shared course infrastructure. Its local environment must
 > not be reset or cleaned by hand. Request any reset or cleanup in the course
-> ticket. [Common Grading Failures & Recovery](grading-failures.md) lists known
+> ticket. See [Common Grading Failures & Recovery](grading-failures.md) for known
 > failures of the grader environment and their recovery.
 
 ### Multiple Graders
@@ -79,9 +79,9 @@ each with the same internal structure:
 
 ### Assignment File Size Limit
 
-Assignment file size is capped at 100MB by default. Raising the limit requires
-editing `nbgrader_config.py` in the course environment. Contact ITS at
-[parasol@ucsd.edu](mailto:parasol@ucsd.edu) before raising it.
+Assignment file size is capped at 100MB by default. Raising the limit needs an
+edit to `nbgrader_config.py` in the course environment. Contact IT Services
+(ITS) at [parasol@ucsd.edu](mailto:parasol@ucsd.edu) before raising it.
 
 ## Marking Up Cells
 
@@ -125,8 +125,8 @@ Leave at least one visible test, or a comment stating that hidden tests exist.
 ### Copying Read-Only and Autograded Cells
 
 Do not ask students to copy a read-only or autograded cell. Copying one corrupts
-the notebook's metadata and blocks autograding.
-[Common Grading Failures & Recovery](grading-failures.md) covers recovery.
+the notebook's metadata and blocks autograding. See
+[Common Grading Failures & Recovery](grading-failures.md) for recovery.
 
 ### Validating Solutions
 
@@ -152,8 +152,8 @@ Before releasing, validate the assignment's own solutions with the
 
 Course materials that are not nbgrader assignments, such as lecture notebooks
 and data, are usually distributed with a `git-pull` link. The most common
-failure of the link is a student clicking it before signing in.
-[Datahub in the Browser](../access/datahub-in-the-browser.md) covers signing in.
+failure of the link is a student clicking it before signing in. See
+[Datahub in the Browser](../access/datahub-in-the-browser.md) for signing in.
 
 ## Autograding, Manual Grading & Feedback
 
@@ -175,7 +175,7 @@ through in the **Manual Grading** tab, where per-cell comments are also added.
 
 ### Feedback
 
-Returning feedback takes two steps, and both are required.
+Returning feedback takes two steps, and both are needed.
 **Generate Feedback** builds an HTML breakdown of each student's assignment.
 **Release Feedback** makes it visible to the student.
 
@@ -243,8 +243,8 @@ Canvas gradebook.
 Export fails for two known reasons: an assignment created with a space in its
 title, and an assignment deleted through the filesystem rather than with
 `nbgrader db assignment remove`. In both cases, delete the assignment properly
-and run the export again.
-[Common Grading Failures & Recovery](grading-failures.md) covers recovery.
+and run the export again. See
+[Common Grading Failures & Recovery](grading-failures.md) for recovery.
 
 ### Exporting Before Access Ends
 
@@ -282,8 +282,8 @@ In [Canvas](https://canvas.ucsd.edu/), open the course, then:
 The highlighted rows are the grades about to change. The review screen is the
 last point before Canvas writes them.
 
-The [Canvas gradebook import documentation](https://community.canvaslms.com/t5/Instructor-Guide/How-do-I-import-grades-in-the-Gradebook/ta-p/807)
-gives the field order Canvas expects.
+See the [Canvas gradebook import documentation](https://community.canvaslms.com/t5/Instructor-Guide/How-do-I-import-grades-in-the-Gradebook/ta-p/807)
+for the field order Canvas expects.
 
 ## Scope of the Canvas Integration
 
@@ -292,14 +292,16 @@ groups. It does not receive grades from nbgrader or from Datahub by any
 automatic route, and a Canvas account is not the account used to sign in to
 Datahub.
 
-Enrolled student access comes from TSS course rosters; auditors, observers, TAs,
-and other course staff are added through Canvas. See
+Enrolled student access comes from course rosters in the Triton Student System
+(TSS, formerly TritonLink); auditors, observers, TAs, and other course staff are
+added through Canvas.
+See
 [Students Enrolled in a Course](../access/when-access-starts-and-ends.md#students-enrolled-in-a-course).
 
 ## The Otter & Gradescope Routes
 
 On the Otter and Gradescope routes, grades reach Canvas through Gradescope, not
 through Datahub. A course that needs automatic grade transfer uses a Gradescope
-route.
-[Choosing a Grading Tool & Interface](choosing-a-grading-tool.md) compares the
-routes.
+route. See
+[Choosing a Grading Tool & Interface](choosing-a-grading-tool.md) for a
+comparison of the routes.

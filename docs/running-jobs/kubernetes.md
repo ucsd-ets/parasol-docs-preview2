@@ -13,11 +13,11 @@ hand-written manifest gets the workspace's directories only by carrying the
 labels in [Home Directories in Manifest Pods](#home-directories-in-manifest-pods),
 and gets none of the rest. Use `launch.sh` wherever it can do the job.
 
-ITS supports the platform, not arbitrary Kubernetes. Before substantial work on
-a set of hand-written manifests begins, describe to ITS what the manifests are
-meant to do. A supported route often exists.
+IT Services (ITS) supports the platform, not arbitrary Kubernetes. Before you
+start substantial work on hand-written manifests, describe to ITS what they are
+meant to do. A supported route often exists. See
 [Administrative Requests](../reference/getting-help.md#administrative-requests)
-describes requests to ITS.
+for requests to ITS.
 
 ## The Namespace & `kubectl`
 
@@ -51,8 +51,8 @@ form to use for a pod that `launch.sh` did not create.
 
 ## Running a Service From a Manifest
 
-Some coursework requires a database rather than a notebook. The database is
-launched from a manifest on the login node and reached from a notebook by
+Some coursework requires a database rather than a notebook. You launch the
+database from a manifest on the login node and reach it from a notebook by
 service name. The notebook and the service are separate pods in one namespace
 and reach each other over the cluster network.
 
@@ -74,7 +74,7 @@ From a notebook spawned in the usual way, connect to the service by name.
 | PostgreSQL | `my-postgres` |
 | Neo4j | `bolt://my-neo4j:7687` |
 | MongoDB | `mongodb://my-mongo` |
-| Cassandra | A 3-pod StatefulSet that takes 5-10 minutes to reach `3/3` ready |
+| Cassandra | `cassandra` |
 
 A Redis connection from Python:
 
@@ -86,9 +86,9 @@ r = redis.Redis(host='my-redis', port=6379, db=0)
 ### Service Readiness
 
 A pod can exist before it is serving. Connect after the pod reports `READY`,
-not a few seconds after `kubectl create`. Cassandra takes several minutes to
-become ready, and `kubectl get statefulset` and `kubectl logs cassandra-0 -f`
-report its progress.
+not a few seconds after `kubectl create`. Cassandra is a 3-pod StatefulSet and
+takes 5 to 10 minutes to reach `3/3` ready, and `kubectl get statefulset` and
+`kubectl logs cassandra-0 -f` report its progress.
 
 ### Stopping a Service
 
@@ -119,7 +119,7 @@ directories. `launch.sh -W` sets both labels; see
 [Workspace and GPU Charges](launch-sh-reference.md#workspace-and-gpu-charges).
 
 Every pod gets `/etc/podinfo/annotations`, with or without the labels. See
-[Reading the Warning From Inside a Container](checkpointing.md#reading-the-warning-from-inside-a-container).
+[Reading the Warning From Inside a Container](responding-to-the-termination-warning.md#reading-the-warning-from-inside-a-container).
 
 ### GPU Pods From a Manifest
 
@@ -144,16 +144,16 @@ routed like a launched one.
 Pods created from a manifest draw on the same limits as every other pod in the
 namespace. The namespace's totals cover everything running at once, so a
 database pod and a notebook pod share one allowance. A shared allowance is the
-usual reason the second pod does not schedule.
+usual reason the second pod does not schedule. See
 [Running Several Jobs at Once](job-modes-and-limits.md#running-several-jobs-at-once)
-describes limits on concurrent pods.
+for limits on concurrent pods.
 
 ### Privileges in Manifest Pods
 
 Containers started from a manifest are unprivileged, like every other container
 on the platform, so a manifest that expects to run as root or to mount a host
-path does not work
-([Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages)).
+path does not work. See
+[Root Access and System Packages](../environments/customizing-your-environment.md#root-access-and-system-packages).
 
 ### Launch Templates
 
@@ -183,7 +183,8 @@ the cluster at its in-cluster address, for example
 > Logging out does not stop the cluster. It keeps running and holding its
 > resources until it is stopped with **File → Hub Control Panel → Stop My Server**.
 
-See also: [Stopping a Session](../access/datahub-in-the-browser.md#stopping-a-session)
+See [Stopping a Session](../access/datahub-in-the-browser.md#stopping-a-session)
+for stopping a browser session.
 
 ## Reading Events
 
@@ -203,8 +204,8 @@ requests and the node assignment.
 
 Kubernetes keeps events for about an hour by default, so a session that ended
 overnight may have no events left to show by morning. For unattended work, a
-log file is the durable record, not the event stream.
-[Checkpointing & Logging Long Runs](checkpointing.md) covers logging.
+log file is the durable record, not the event stream. See
+[Checkpointing & Logging Long Runs](checkpointing.md) for logging.
 
 ## Ordinary Pod Events
 
@@ -215,18 +216,19 @@ cluster.
 | Reason | Meaning |
 |---|---|
 | `Scheduled` | The scheduler picked a node. The pod is about to start. |
-| `FailedScheduling` | No node could take the pod. For a GPU pod, this event is normal until the reservation system admits the pod ([Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label)). |
-| `Pulling`, `Pulled` | The image is being fetched. A large custom image can spend minutes in this state. |
+| `FailedScheduling` | No node could take the pod. For a GPU pod, this event is normal until the reservation system admits the pod. See [Missing or Misspelled Class Label](../gpu-access/gpu-classes.md#missing-or-misspelled-class-label). |
+| `Pulling`, `Pulled` | The image is being fetched. How long that takes depends on where the image is. See [Slow Image Download](../access/sign-in-and-session-problems.md#slow-image-download). |
 | `Started`, `Killing` | `Started`: the container started. `Killing`: the container is being stopped. |
-| `OOMKilled` (pod status) | The memory limit was reached. [Resource Requests and Limits](launch-sh-reference.md#resource-requests-and-limits) describes memory requests and limits. |
+| `OOMKilled` (pod status) | The memory limit was reached. See [Resource Requests and Limits](launch-sh-reference.md#resource-requests-and-limits) for memory requests and limits. |
 | `DeadlineExceeded` (pod status) | The runtime limit was reached. See [The Runtime Limit](job-modes-and-limits.md#the-runtime-limit). |
 
 ## Reservation Events
 
 The reservation system writes 19 events of its own about GPU pods. Each is a
 full sentence that states what happened and what to do, and the **From** column
-of `kubectl describe pod` reads `gpu-reservation-controller`.
-[Reservation Events](../reference/reservation-events.md) defines all 19:
+of `kubectl describe pod` reads `gpu-reservation-controller`. The 19 are grouped
+here by when they appear. See
+[Reservation Events](../reference/reservation-events.md) for what each one means:
 
 - While a pod waits: `WaitingForReservation`, `ReservationFull`,
   `ReservationTooSmall`, `OnDemandLeaseDenied`, `OnDemandLeaseRejected`,
@@ -257,7 +259,7 @@ the reservation system does not read them back.
 | `galends/guaranteed-until` | The end of the runtime guarantee. It moves later when a directly following booking is added |
 | `galends/guarantee-status` | `guaranteed`, or `overstay` once the guarantee has ended |
 | `galends/pod-runtime-limit-seconds` | The length of the guarantee in seconds, when it was last recorded. Nothing enforces it |
-| `galends/termination-warning-at`, `-risk`, `-message` | Present only while the pod is at risk of preemption. See [The Termination Warning](checkpointing.md#the-termination-warning) |
+| `galends/termination-warning-at`, `-risk`, `-message` | Present only while the pod is at risk of preemption. See [The Termination Warning](responding-to-the-termination-warning.md#the-termination-warning) |
 
 Timestamps are UTC, in the form `2026-09-23T17:00:00Z`; only the prose of
 `termination-warning-message` is in Pacific time. `guaranteed-until` and
@@ -275,5 +277,5 @@ Events are read together with the pod's status and the job's own logs.
 | The session ended mid-run with a reservation event | `Preempted` is a capacity outcome rather than a fault; `ReservationCancelled` and `ReservationReassigned` mean the reservation was cancelled or given to someone else. See [Events When a Pod Is Stopped](../reference/reservation-events.md#events-when-a-pod-is-stopped). |
 | The session ended mid-run with no event or error anywhere | Report it to ITS with the pod name, the node from the launch output, and the approximate time. See [Support Contacts](../reference/getting-help.md#support-contacts). |
 
-[Error Messages](../reference/error-messages.md) covers
-why a session ended without assuming Kubernetes knowledge.
+See [Error Messages](../reference/error-messages.md) for the same endings,
+explained for people who do not use `kubectl`.

@@ -1,16 +1,16 @@
 # Open Learning
 
-Open Learning gives students in eligible majors and programs a workspace on
-Datahub and PARASOL (formerly DSMLP) from Winter 2027, for coursework and exploration outside a
-course workspace or a sponsored project. You are added from your major or
-program, with nothing to request. [Eligible Programs](#eligible-programs) lists
-the programs.
+From Winter 2027, Open Learning is a PARASOL (formerly DSMLP) and Datahub
+workspace for students in eligible majors and programs. Use it for coursework
+and exploration that has no course workspace or sponsored project of its own.
+You are added automatically, from your major or program, and there is nothing
+to request.
 
 | At a glance | |
 |---|---|
 | Who | Students in the programs in [Eligible Programs](#eligible-programs) |
 | Opens | Winter 2027 |
-| Access | Nothing to request. You are added from your major or program in TSS (formerly TritonLink) |
+| Access | Nothing to request. You are added from your major or program in the Triton Student System (TSS, formerly TritonLink) |
 | Peak weeks | Lower GPU limits, with coursework served first |
 
 ## Eligible Programs
@@ -35,10 +35,11 @@ listed and you would use Open Learning, tell your dean's office.
 ## Membership
 
 You are added to Open Learning from your major, minor or graduate program as
-recorded in TSS (formerly TritonLink). A second major or a minor in an eligible
-program counts. [Open Learning](access/when-access-starts-and-ends.md#open-learning)
-says how soon a change in TSS reaches the workspace, and how long access lasts
-after graduation.
+recorded in TSS. A second major or a minor in an eligible
+program counts. See
+[Open Learning](access/when-access-starts-and-ends.md#open-learning) for how
+soon a change in TSS reaches the workspace, and how long access lasts after
+graduation.
 
 > [!WARNING]
 > When your access ends, the workspace disappears from your account, and so
@@ -74,17 +75,21 @@ access for the course. See
 Open Learning is a workspace, so you reach it the same ways as a course
 workspace. In Datahub at [datahub.ucsd.edu](https://datahub.ucsd.edu), select
 **Open Learning - Halıcıoğlu School Affiliates**. From the login node, name the
-workspace with `-W OLE_HSDSC`.
+workspace with `-W OLE_HSDSC`. See
+[Datahub in the Browser](access/datahub-in-the-browser.md) for Jupyter and
+RStudio in a browser,
+[Connecting over SSH](access/the-login-node.md#connecting-over-ssh) for a
+terminal, and
+[Naming a Workspace on the Command Line](workspaces-and-storage/what-a-workspace-is.md#naming-a-workspace-on-the-command-line)
+for a launch command. If you belong to several workspaces, see
+[Belonging to Several Workspaces](workspaces-and-storage/what-a-workspace-is.md#belonging-to-several-workspaces)
+for choosing Open Learning at launch.
 
-| Task | Documented in |
-|---|---|
-| Open Jupyter or RStudio in a browser | [Datahub in the Browser](access/datahub-in-the-browser.md) |
-| Choose the Open Learning workspace at launch | [Belonging to Several Workspaces](workspaces-and-storage/what-a-workspace-is.md#belonging-to-several-workspaces) |
-| Connect from a terminal | [Connecting over SSH](access/the-login-node.md#connecting-over-ssh) |
-| Name the workspace in a launch command | [Naming a Workspace on the Command Line](workspaces-and-storage/what-a-workspace-is.md#naming-a-workspace-on-the-command-line) |
-| Install packages | [Customizing an Environment](environments/customizing-your-environment.md) |
-| Book or launch a GPU session | [Reservations](gpu-access/reservations.md) |
-| Find out why a session stopped | [What Ends a Session](gpu-access/what-ends-a-session.md) |
+See [Customizing an Environment](environments/customizing-your-environment.md)
+for installing packages, [Reservations](gpu-access/reservations.md) for booking or
+launching a GPU session, and
+[What Ends a Session](gpu-access/what-ends-a-session.md) for why a session
+stopped.
 
 ### Files
 
@@ -104,15 +109,15 @@ budget are not yet published.
 > workspace, whether you booked it or launched on demand. See
 > [On-Demand Lease Charges](gpu-access/service-units-and-budgets.md#on-demand-lease-charges).
 
-[Remaining Balance](gpu-access/service-units-and-budgets.md#remaining-balance)
-shows how to check what is left.
+See [Remaining Balance](gpu-access/service-units-and-budgets.md#remaining-balance)
+for how to check what is left.
 
 ## Support
 
 Open Learning has no instructor or TA. Questions about Open Learning or the
 platform go to [parasol@ucsd.edu](mailto:parasol@ucsd.edu) or the
-[ITS Service Desk](https://support.ucsd.edu/). A problem report from Open
-Learning may take longer to answer than one from a course. See
+[IT Services (ITS) Service Desk](https://support.ucsd.edu/). A problem report
+from Open Learning may take longer to answer than one from a course. See
 [Individual User Issues](reference/getting-help.md#individual-user-issues). A
 question about a course's assignments still goes to that course's instructor or
 TA.

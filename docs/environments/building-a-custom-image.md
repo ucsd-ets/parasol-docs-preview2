@@ -1,10 +1,10 @@
 # Building & Publishing a Custom Image
 
 A course builds a custom image when a standard image does not meet its needs,
-most often because the course requires an operating-system package that cannot
-be installed from inside a running container
-([Root Access and System Packages](customizing-your-environment.md#root-access-and-system-packages)).
-A Python or R package for personal use does not require a custom image. See
+most often because the course needs an operating-system package that cannot be
+installed from inside a running container. See
+[Root Access and System Packages](customizing-your-environment.md#root-access-and-system-packages).
+A Python or R package for personal use needs no custom image; see
 [Customizing an Environment](customizing-your-environment.md).
 
 | At a glance | |
@@ -18,14 +18,14 @@ A Python or R package for personal use does not require a custom image. See
 
 Derive a custom image from a standard image. A derived image inherits a working
 Jupyter installation, a working kernel set, and the platform's conventions.
-[Standard Images](standard-images.md#standard-images) lists the contents of each
-standard image.
+See [Standard Images](standard-images.md#standard-images) for the contents of
+each standard image.
 
 | Start from | When |
 |---|---|
 | `datascience-notebook` | The custom image needs neither CUDA nor RStudio. This base is the smallest standard image and the fastest to build, with the standard Python, R, and Julia analysis stack. |
 | `scipy-ml-notebook` | The custom image needs CUDA, TensorFlow, or PyTorch. |
-| `rstudio-notebook` | The custom image needs RStudio. This base is not GPU-enabled ([RStudio and GPU Support](standard-images.md#rstudio-and-gpu-support)). |
+| `rstudio-notebook` | The custom image needs RStudio. This base is not GPU-enabled. See [RStudio and GPU Support](standard-images.md#rstudio-and-gpu-support). |
 
 ### Base Image and Build Time
 
@@ -37,18 +37,18 @@ CUDA stack, which adds to the time of every build during development. See
 ### Custom CUDA Toolkits
 
 `scipy-ml-notebook` already carries a CUDA toolkit with a matching PyTorch and
-TensorFlow. A custom CUDA toolkit must be kept compatible with the driver on the
+TensorFlow. You must keep a custom CUDA toolkit compatible with the driver on the
 node indefinitely. The `scipy-ml-notebook` Dockerfile records the toolkit
-version that image carries, and
-[CUDA Versions](../gpu-access/gpu-hardware.md#cuda-versions) gives the versions
+version that image carries. See
+[CUDA Versions](../gpu-access/gpu-hardware.md#cuda-versions) for the versions
 PARASOL (formerly DSMLP) supports.
 
 ### Experimental Images
 
 An image not derived from a standard image is an experimental case, as is a
 student-built container of any derivation. Such images run on the platform, but
-they require substantially more of the builder's time and are outside the
-standard support tier. Contact ITS through
+they take substantially more of the builder's time and are outside the
+standard support tier. Contact IT Services (ITS) through
 [Getting Help](../reference/getting-help.md) at least a quarter in advance.
 
 ## The Dockerfile
@@ -79,9 +79,8 @@ RUN pip install --no-cache-dir networkx scipy
 
 Root is available only under `USER root` in the Dockerfile. Switch back to the
 notebook user after the root steps, as the example does with `USER jovyan`. A
-container started from the image runs as the member who launched it, not as
-root
-([Root Access and System Packages](customizing-your-environment.md#root-access-and-system-packages)).
+container started from the image runs as whoever launches it, not as root. See
+[Root Access and System Packages](customizing-your-environment.md#root-access-and-system-packages).
 
 ### System Packages
 
@@ -195,7 +194,7 @@ FROM ghcr.io/ucsd-ets/datascience-notebook:2024.4-stable
    Create a `dev` or `test` branch and commit to it. The build publishes the
    branch's tag, such as `{image}:test`.
 2. **Test the branch image**
-   See [Testing a Custom Image on PARASOL](#testing-a-custom-image-on-dsmlp).
+   See [Testing a Custom Image on PARASOL](#testing-a-custom-image-on-parasol).
 3. **Open a pull request**
    When the image works, open a pull request into the branch the course uses.
 4. **Have it reviewed**
@@ -217,7 +216,7 @@ support this work through 1:1 Consultation rather than by building the image.
 See
 [Support & Technical Consultation](../instructor-or-ta.md#support--technical-consultation).
 
-## Testing a Custom Image on PARASOL {#testing-a-custom-image-on-dsmlp}
+## Testing a Custom Image on PARASOL
 
 From the login node, launch the custom image into the course workspace:
 
@@ -226,13 +225,14 @@ From the login node, launch the custom image into the course workspace:
 launch.sh -i <image>:<tag> -P Always -W <workspace-id>
 ```
 
-Take the workspace ID from `workspace --list` rather than constructing it
-([Listing Workspace IDs](../workspaces-and-storage/what-a-workspace-is.md#listing-workspace-ids)).
+Take the workspace ID from `workspace --list` rather than constructing it. See
+[Listing Workspace IDs](../workspaces-and-storage/what-a-workspace-is.md#listing-workspace-ids).
 
 The launch prints a URL. Open it and exercise the features the course depends
 on. When a launch times out or fails, `kubectl logs <pod-name>` is the first
-place to look
-([Direct Kubernetes Use and Session Events](../running-jobs/kubernetes.md)).
+place to look. See
+[Direct Kubernetes Use and Session Events](../running-jobs/kubernetes.md) for
+direct `kubectl` use.
 
 ### Forcing a Fresh Pull
 
@@ -248,7 +248,7 @@ anything in the session starts, so the first launch on a node is slow. A second
 launch on the same node does not download the image again. While iterating,
 reuse one node with `-n` and a bare node number, for example `-n 30`, in a
 session launched without a booking. Do not pin a node for a session that runs
-under a booking; see [Node Selection](../running-jobs/launch-sh-reference.md#node-selection).
+under a booking. See [Node Selection](../running-jobs/launch-sh-reference.md#node-selection).
 
 GitHub often throttles the first download of a new image into the UCSD image
 cache. If a launch reports an error pulling the image, try again in an hour or
@@ -269,7 +269,8 @@ launch.sh -i <image>:<tag> -W <workspace-id> -B -- sleep 10
 The pull has finished when `kubectl get pods` shows the job as `Completed`. The
 pull also fills the UCSD image cache, so a session placed on any node then
 downloads the image from campus rather than from GitHub. That download is
-faster but not instant. Then launch the session as usual.
+faster than one from GitHub, but it can still take a few minutes. Then launch
+the session as usual.
 
 ### Replacing the Notebook Server with a Shell
 

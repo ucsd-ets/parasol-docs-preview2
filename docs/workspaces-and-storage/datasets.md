@@ -16,16 +16,16 @@ what a dataset's size counts against.
 `/datasets` is the cluster-wide dataset tree. It is present in the container
 and on the login node. It holds common training corpora, including MNIST,
 CIFAR-10, Tiny-ImageNet, ImageNet, Caltech256, and ShapeNet, alongside data
-staged for particular courses. ITS places data there on request. Data under
-`/datasets` sits outside both the workspace and personal quotas.
+staged for particular courses. IT Services (ITS) places data there on request.
+Data under `/datasets` sits outside both the workspace and personal quotas.
 
 ### The Workspace `public/` Area
 
 `public/` is the workspace's own shared area and the most common location for
 course datasets. The instructor or the course grader account stages data there,
-and every member of the workspace can read it.
+and every member of the workspace can read it. See
 [The Shared Workspace Area](your-files-and-quotas.md#the-shared-workspace-area)
-describes the area.
+for the area.
 
 ### Choice of Location
 
@@ -36,17 +36,17 @@ under `/datasets`. Data specific to one course usually sits in `public/`.
 ## Finding What Is Available
 
 The catalog of cluster-wide datasets is published at
-[datahub.ucsd.edu/hub/datasets](https://datahub.ucsd.edu/hub/datasets). The
-tree itself can be browsed from a running environment or from the login node:
+[datahub.ucsd.edu/hub/datasets](https://datahub.ucsd.edu/hub/datasets). You can
+browse the tree itself from a running environment or from the login node:
 
 ```bash
 cd /datasets
 ls
 ```
 
-Course data staged under `/datasets` is placed in a directory named for the
-workspace ID, `/datasets/<workspace-id>-public/`, and can be located without a
-catalog entry.
+Course data staged under `/datasets` goes in a directory named for the workspace
+ID, `/datasets/<workspace-id>-public/`, so you can find it without a catalog
+entry.
 
 ## Reading Shared Data in Place
 
@@ -69,26 +69,26 @@ downloading it into each home directory. Email
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu) with what the data is, its
 approximate size, and who needs to read it.
 
-Course dataset distribution of up to 500 GB is accommodated as a matter of
-course. Larger corpora are accepted on a space-available basis.
+ITS stages course datasets of up to 500 GB routinely, and accepts larger corpora
+when space is available.
 
 A dataset may be published cluster-wide or scoped to one course. State which in
 the request.
 
-Research datasets are handled by Research IT at
+For research datasets, email Research IT at
 [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu).
 
 > [!NOTE]
-> Raise confidential or licensed data, and data subject to a data use
-> agreement, before it is uploaded.
-> [Restricted & Licensed Datasets](#restricted--licensed-datasets) describes the
+> Tell ITS about confidential or licensed data, and data subject to a data use
+> agreement, before uploading any of it. See
+> [Restricted & Licensed Datasets](#restricted--licensed-datasets) for the
 > restrictions.
 
 ### Small Downloads
 
 Small downloads need no request. `wget` and `curl` are available on the login
-node and in the container. [Moving & Sharing Data](moving-and-sharing-data.md)
-covers larger transfers.
+node and in the container. See
+[Moving & Sharing Data](moving-and-sharing-data.md) for larger transfers.
 
 ## Restricted & Licensed Datasets
 
@@ -100,12 +100,12 @@ be done with data the campus has already acquired.
 
 P3 and P4 are protection levels in the University's data classification. P4
 data, such as clinical records or export-controlled material, is prohibited on
-Datahub and PARASOL (formerly DSMLP) without review or exception, and P3 data may be permitted
-after review. See
-[Data Classification](../reference/policy.md#data-classification).
+PARASOL (formerly DSMLP) and Datahub. There is no review path and no exception.
+P3 data may be permitted after review. See [Data
+Classification](../reference/policy.md#data-classification).
 
-Where either level may apply, raise the dataset before any of it reaches the
-cluster. For instruction and coursework, email
+Where either level may apply, tell ITS about the dataset before any of it reaches
+the cluster. For instruction and coursework, email
 [parasol@ucsd.edu](mailto:parasol@ucsd.edu). For research, email Research IT at
 [rcd-support@ucsd.edu](mailto:rcd-support@ucsd.edu).
 
@@ -142,30 +142,30 @@ License terms usually impose the following conditions:
   same terms, and it consumes quota.
 - Do not pass the data on. Access is granted to an individual, not to that
   person's collaborators. Moving the data into a shared or outward-facing
-  location is a licensing decision, not a file operation.
+  location is a licensing decision, not a file operation. See
   [Sharing with People Who Have No Cluster Account](moving-and-sharing-data.md#sharing-with-people-who-have-no-cluster-account)
-  covers sharing outside the cluster.
+  for sharing outside the cluster.
 - Delete derived subsets and intermediate files that are no longer needed. They
   inherit the terms of their source.
 
-Where a course or lab has acquired data under license terms, state so in the
+Where a course or lab has acquired data under license terms, say so in the
 request, so that the data is scoped correctly from the start. See
 [Asking for a Dataset to Be Staged](#asking-for-a-dataset-to-be-staged).
 
 ### Publishing Restricted Data Externally
 
-Datahub and PARASOL are not for publishing restricted data outward. The platform
+PARASOL and Datahub are not for publishing restricted data outward. The platform
 is not for externally available services or applications except as required for
 coursework or projects, and the limit applies in particular to data held under
-license terms.
+license terms. See
 [Hosting Externally Available Services](../reference/policy.md#hosting-externally-available-services)
-sets out the hosting rule.
+for the hosting rule.
 
 ## Dataset Retention After a Course
 
 > [!WARNING]
 > Large datasets cannot be archived when a course environment is purged.
 
-Raise the retention of any corpus that must be kept before the term ends.
+If a corpus must be kept, tell ITS before the term ends. See
 [Archiving on Request](../access/when-access-starts-and-ends.md#archiving-on-request)
-describes archiving.
+for archiving.
