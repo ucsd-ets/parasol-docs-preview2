@@ -2,7 +2,7 @@
 
 `parasol-nvidia-dl` is a GPU image for deep learning, built on NVIDIA's CUDA
 Deep Learning container supplemented with PyTorch, JupyterLab and many other packages.
-The container's emphasis is on full functionality for a broad set of CUDA libraries, compilers and tools.
+The container emphasizes full functionality for a broad set of CUDA libraries, compilers and tools.
 
 IT Services (ITS) maintains it for PARASOL (formerly DSMLP) and Datahub in addition to the
 standard images. Find out what it contains, how it differs from
