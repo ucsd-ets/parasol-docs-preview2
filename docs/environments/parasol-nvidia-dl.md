@@ -46,8 +46,8 @@ image. The two differ in what they are built on and in what they include.
 | Languages | Python, R, and Julia | Python |
 | nbgrader | Included | Not included |
 | Nsight Systems and Nsight Compute | Not included | Included |
-| The image's Python | A conda environment | Managed with `uv`. The image has no conda |
-| Python packages for your own use | A virtual environment made with `python3 -m venv`. See [Customizing an Environment](customizing-your-environment.md) | A virtual environment made with `mkvenv` |
+| The image's Python | A conda environment | Managed with `uv`. |
+| Python packages for your own use | A virtual environment made with `python3 -m venv`. See [Customizing an Environment](customizing-your-environment.md) | A virtual environment made with `mkvenv`. See [Customizing parasol-nvidia-dl](customizing-parasol-nvidia-dl.md). |
 
 Work that needs R, Julia, TensorFlow, or nbgrader runs on a standard image. See
 [Standard Images](standard-images.md#standard-images).
