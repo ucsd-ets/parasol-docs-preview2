@@ -3,7 +3,7 @@
 The standard images are the software environments IT Services (ITS) maintains
 for PARASOL (formerly DSMLP) and Datahub, and most courses and projects run on one
 of them. Find out which image a session runs, what it contains, and how a course
-can pin its workspace to one version of an image for a term.
+can pin its workspace to one version of an image for a term. x
 
 ## Standard Images
 
